@@ -27,6 +27,27 @@ To make a new release:
 For a test build without a release, use **Actions → Build AB LIVE HUD → Run workflow**; the files appear as downloads on that run.
 `npm test` runs the same smoke test locally. `start.bat` still builds the Windows app on your own PC.
 
+### Signing the apps
+
+The build signs automatically once these **repository secrets** exist (GitHub → Settings → Secrets and variables → Actions → New repository secret). Without them it builds unsigned, as before.
+
+**Mac** (needs an Apple Developer account; signing + notarizing removes the "unidentified developer" warning):
+
+| Secret | What it is |
+|---|---|
+| `MAC_CERT_P12_BASE64` | Your **Developer ID Application** certificate exported from Keychain as a .p12, then base64-encoded: `base64 -i cert.p12 \| pbcopy` |
+| `MAC_CERT_PASSWORD` | The password you set when exporting the .p12 |
+| `APPLE_ID` | The Apple ID email of the developer account |
+| `APPLE_APP_SPECIFIC_PASSWORD` | An app-specific password from account.apple.com → Sign-In and Security |
+| `APPLE_TEAM_ID` | The 10-character Team ID from developer.apple.com → Membership |
+
+**Windows** (needs a code-signing certificate as a .pfx file; removes the SmartScreen "unknown publisher" warning over time):
+
+| Secret | What it is |
+|---|---|
+| `WIN_CERT_PFX_BASE64` | The .pfx file base64-encoded (`base64 -i cert.pfx \| pbcopy` on a Mac, `[Convert]::ToBase64String([IO.File]::ReadAllBytes("cert.pfx"))` in PowerShell) |
+| `WIN_CERT_PASSWORD` | The .pfx password |
+
 ## Launcher
 
 The app opens on a launcher with a tile per game. Clicking a tile opens that game's HUD setup window (CS2 opens the control panel; the others show a placeholder until their integration is built). Hover a tile and press **Logo** to upload that game's logo. *File → Launcher* (Ctrl+L) or the ‹ next to the name in the control panel goes back.

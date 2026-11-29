@@ -23,13 +23,34 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
       - run: npm test
+      # Signing is automatic once the certificates are saved as repository secrets
+      # (Settings -> Secrets and variables -> Actions). Without them the apps are built unsigned.
       - name: Build Windows (installer + portable)
         if: runner.os == 'Windows'
-        run: npm run dist:win
+        shell: bash
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CERT_PFX_BASE64 }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CERT_PASSWORD }}
+        run: |
+          if [ -z "$WIN_CSC_LINK" ]; then unset WIN_CSC_LINK WIN_CSC_KEY_PASSWORD; echo "No Windows certificate saved: building unsigned."; else echo "Signing with the saved Windows certificate."; fi
+          npm run dist:win
       - name: Build macOS (arm64 + x64)
         if: runner.os == 'macOS'
-        run: npm run dist:mac
-        env: { CSC_IDENTITY_AUTO_DISCOVERY: 'false' }
+        env:
+          CSC_LINK: ${{ secrets.MAC_CERT_P12_BASE64 }}
+          CSC_KEY_PASSWORD: ${{ secrets.MAC_CERT_PASSWORD }}
+          APPLE_ID: ${{ secrets.APPLE_ID }}
+          APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
+          APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+        run: |
+          if [ -z "$CSC_LINK" ]; then
+            unset CSC_LINK CSC_KEY_PASSWORD; export CSC_IDENTITY_AUTO_DISCOVERY=false
+            echo "No Developer ID certificate saved: building unsigned."
+          else
+            echo "Signing with the saved Developer ID certificate."
+          fi
+          if [ -z "$APPLE_ID" ] || [ -z "$CSC_LINK" ]; then unset APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; else echo "Notarizing with Apple."; fi
+          npm run dist:mac
       - uses: actions/upload-artifact@v4
         with:
           name: AB-LIVE-HUD-${{ runner.os }}
