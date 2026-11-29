@@ -5,15 +5,15 @@
 <link rel="icon" href="/shared/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AB LIVE HUD</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/shared/brand.css">
 <link rel="stylesheet" href="launcher.css">
-<style>.wordmark .ver{margin-left:10px;font-size:11px;font-weight:600;letter-spacing:.06em;color:#8fa0bd;border:1px solid rgba(140,200,255,.25);border-radius:99px;padding:2px 8px;align-self:center}</style>
 </head>
 <body>
 <div class="frame">
   <nav class="topnav">
-    <div class="wordmark"><img class="brand-logo" src="/shared/brand-logo.png" alt="Alex Bloch Live"><span class="sep"></span>AB LIVE&nbsp;<span>HUD</span><small id="app-version" class="ver"></small></div>
+    <div class="wordmark"><div><div class="wm-top"><span>AB</span><span class="wm-live">LIVE</span></div><div class="wm-tag">HUD · Broadcast graphics</div></div><small id="app-version" class="ver"></small></div>
     <div class="navpills">
       <a href="#games" class="on">Games</a>
       <a href="/hud/" target="_blank">HUD output</a>
@@ -28,23 +28,23 @@
 
   <section class="hero">
     <div class="hero-copy">
-      <h1>Run broadcast graphics<br><span class="hl">for every title</span></h1>
-      <p>Live HUDs, camera switching and replays driven straight from the game — one app for your whole production.</p>
+      <div class="kicker">Live broadcast graphics</div>
+      <h1>Every title.<br><span class="hl">One gallery.</span></h1>
+      <p>Live HUDs, camera switching and replays driven straight from the game, with vMix and ATEM control built in.</p>
       <div class="cta">
         <a class="btn mint" href="/control/">Open CS2 setup</a>
         <a class="btn" href="/hud/" target="_blank">View HUD output</a>
       </div>
     </div>
-    <div class="flow" aria-label="Signal flow">
+    <div class="chain" aria-label="Signal chain">
+      <div class="chain-head"><span>Signal chain</span><span class="tc" id="tc">--:--:--</span></div>
       <div class="node n1"><span>Game data</span><b id="f-game">Waiting</b></div>
       <div class="node n2 hot"><span>AB LIVE HUD</span><b id="f-hud">Ready</b></div>
-      <div class="node n3"><span>vMix</span><b id="f-vmix">Off</b></div>
-      <div class="node n4"><span>ATEM</span><b id="f-atem">Off</b></div>
-      <div class="node n5"><span>On air</span><b id="f-mode">Live</b></div>
-      <svg class="wires" viewBox="0 0 560 330" preserveAspectRatio="none">
-        <path d="M150 62 H230"/><path d="M380 62 C 430 62, 430 140, 300 160"/><path d="M380 62 C 470 62, 470 230, 330 250"/>
-        <path d="M420 175 C 470 180, 470 270, 470 285"/>
-      </svg>
+      <div class="pair">
+        <div class="node n3"><span>vMix</span><b id="f-vmix">Off</b></div>
+        <div class="node n4"><span>ATEM</span><b id="f-atem">Off</b></div>
+      </div>
+      <div class="node n5 onair"><span>On air</span><b id="f-mode">Live</b></div>
     </div>
   </section>
 
@@ -56,6 +56,7 @@
 <input type="file" accept="image/*" id="logo-file" hidden>
 <div id="toast"></div>
 <script src="launcher.js"></script>
-<script>fetch("/api/version").then(r=>r.json()).then(v=>{const e=document.getElementById("app-version");if(e&&v.version)e.textContent="v"+v.version;}).catch(()=>{});</script>
+<script>setInterval(()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");const e=document.getElementById("tc");if(e)e.textContent=`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;},500);
+fetch("/api/version").then(r=>r.json()).then(v=>{const e=document.getElementById("app-version");if(e&&v.version)e.textContent="v"+v.version;}).catch(()=>{});</script>
 </body>
 </html>

@@ -9,21 +9,21 @@ window.AgentPicker = (() => {
   const css = document.createElement('style');
   css.textContent = `
     .ap-btn { all: unset; cursor: pointer; display: inline-flex; flex-direction: column; align-items: center; gap: 2px; width: 46px; }
-    .ap-btn .im { width: 40px; height: 40px; border-radius: 8px; overflow: hidden; display: grid; place-items: center; font-size: 10px; color: #8fa0bd;
-      background: rgba(255,255,255,.05); border: 1px solid rgba(140,200,255,.18); }
+    .ap-btn .im { width: 40px; height: 40px; border-radius: 8px; overflow: hidden; display: grid; place-items: center; font-size: 10px; color: var(--dim);
+      background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,0.108); }
     .ap-btn .im img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-    .ap-btn .sd { font-size: 10px; font-weight: 700; letter-spacing: .08em; color: #8fa0bd; }
+    .ap-btn .sd { font-size: 10px; font-weight: 700; letter-spacing: .08em; color: var(--dim); }
     .ap-btn.ct .im { box-shadow: inset 0 -3px 0 #5d9cff; } .ap-btn.t .im { box-shadow: inset 0 -3px 0 #e8a83a; }
-    .ap-btn:hover .im { border-color: #6fb6ff; }
-    .ap-pop { position: fixed; inset: 0; z-index: 80; background: rgba(2,6,16,.6); display: grid; place-items: center; }
-    .ap-box { width: min(720px, 92vw); max-height: 82vh; overflow: auto; padding: 16px; border-radius: 14px; background: #0b1426; border: 1px solid rgba(140,200,255,.3); box-shadow: 0 20px 60px rgba(0,0,0,.6); }
+    .ap-btn:hover .im { border-color: var(--accent); }
+    .ap-pop { position: fixed; inset: 0; z-index: 80; background: rgba(0,0,0,.65); display: grid; place-items: center; }
+    .ap-box { width: min(720px, 92vw); max-height: 82vh; overflow: auto; padding: 16px; border-radius: 14px; background: var(--panel); border: 1px solid rgba(227,20,31,.3); box-shadow: 0 20px 60px rgba(0,0,0,.6); }
     .ap-box h3 { margin: 0 0 12px; }
     .ap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; }
     .ap-opt { all: unset; cursor: pointer; border-radius: 10px; overflow: hidden; border: 2px solid transparent; background: rgba(255,255,255,.04); display: flex; flex-direction: column; align-items: center; }
     .ap-opt img { width: 100%; aspect-ratio: 1; object-fit: cover; object-position: top; display: block; }
-    .ap-opt span { font-size: 11px; color: #8fa0bd; padding: 3px 0 4px; }
-    .ap-opt:hover { border-color: rgba(111,182,255,.6); } .ap-opt.on { border-color: #6fb6ff; }
-    .ap-opt.rand { justify-content: center; min-height: 92px; font-weight: 700; color: #cfe3ff; }`;
+    .ap-opt span { font-size: 11px; color: var(--dim); padding: 3px 0 4px; }
+    .ap-opt:hover { border-color: rgba(227,20,31,.6); } .ap-opt.on { border-color: var(--accent); }
+    .ap-opt.rand { justify-content: center; min-height: 92px; font-weight: 700; color: var(--text); }`;
   document.head.appendChild(css);
 
   const src = (side, file) => `/agents/${side}/${encodeURIComponent(file)}`;

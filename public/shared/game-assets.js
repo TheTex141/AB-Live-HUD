@@ -4,7 +4,7 @@ window.GameAssets = (() => {
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const D = window.desktop || null;
   const css = document.createElement('style');
-  css.textContent = '.ga-path{word-break:break-all;white-space:normal;max-width:100%} .ga-drop{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(140,200,255,.12)}';
+  css.textContent = '.ga-path{word-break:break-all;white-space:normal;max-width:100%} .ga-drop{padding:10px 12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,0.072)}';
   document.head.appendChild(css);
   let st = null, busy = '', msg = '', msgKind = '';
   const api = (m, u, b) => fetch(u, { method: m, headers: { 'Content-Type': 'application/json' }, body: b === undefined ? undefined : JSON.stringify(b) })
@@ -69,7 +69,7 @@ window.GameAssets = (() => {
         Radar images: any PNG/JPG named with the map, e.g. <code>de_mirage_radar.png</code>, <code>de_nuke_lower_radar.png</code> — a SimpleRadar download or a Source 2 Viewer export of <code>panorama/images/overheadmaps</code>.
         If the folder also has the game's <code>resource/overviews/*.txt</code> files, the radar calibration is filled in too.</p>
       <p class="hint"><b>Ready-made radar set:</b> <code>github.com/MurkyYT/cs2-map-icons</code> is extracted from the game automatically and kept up to date. On that page use <b>Code → Download ZIP</b> and unzip it into the <b>Radar images</b> folder above (or use <b>Import radar images</b> and pick the unzipped folder) — every map's radar and calibration is filled in at once.</p>
-      ${msg ? `<p class="hint" style="color:${msgKind === 'bad' ? 'var(--bad,#ff6b6b)' : 'var(--good,#6fe0a8)'}">${esc(msg)}</p>` : ''}`;
+      ${msg ? `<p class="hint" style="color:${msgKind === 'bad' ? 'var(--bad,var(--bad))' : 'var(--good,var(--good))'}">${esc(msg)}</p>` : ''}`;
   }
 
   async function pickDir(title) {

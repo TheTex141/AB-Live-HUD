@@ -5,29 +5,30 @@
 <link rel="icon" href="/shared/favicon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game setup</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;0,800;1,700;1,800&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/shared/brand.css">
 <style>
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 40px 60px; }
-  .back { color: var(--dim); font-size: 14px; display: inline-flex; gap: 6px; align-items: center; }
+  .back { color: var(--dim); font: 500 12px var(--mono); letter-spacing: .12em; text-transform: uppercase; display: inline-flex; gap: 6px; align-items: center; margin-top: 30px; }
   .back:hover { color: var(--text); }
-  .head { display: flex; gap: 22px; align-items: center; margin: 40px 0 28px; }
-  .art { width: 110px; height: 110px; border-radius: 16px; display: grid; place-items: center; border: 1px solid var(--line);
-    background: radial-gradient(80px 60px at 50% 60%, rgba(61, 139, 255, .16), transparent 70%), rgba(9, 18, 36, .6); }
-  .art img { max-width: 80%; max-height: 80%; object-fit: contain; }
-  .art svg { width: 64px; height: 64px; stroke: var(--mint); fill: none; stroke-width: 1.4; }
-  h1 { margin: 6px 0 6px; font-size: 38px; letter-spacing: -1px; font-weight: 600; }
-  .lead { color: var(--dim); margin: 0; }
+  .head { display: flex; gap: 22px; align-items: center; margin: 22px 0 28px; }
+  .art { width: 110px; height: 110px; border-radius: 10px; display: grid; place-items: center; border: 1px solid var(--line);
+    background: #000 radial-gradient(90px 60px at 50% 60%, rgba(46, 98, 180, .3), transparent 70%); flex: none; }
+  .art img { max-width: 78%; max-height: 78%; object-fit: contain; }
+  .art svg { width: 60px; height: 60px; stroke: var(--muted); fill: none; stroke-width: 1.4; }
+  h1 { margin: 8px 0 6px; font: 800 48px/1 var(--display); text-transform: uppercase; }
+  .lead { color: var(--muted); margin: 0; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .glass { padding: 20px 22px; }
-  .glass h3 { margin: 0 0 8px; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--dim); font-weight: 600; }
+  .glass { padding: 18px; }
+  .glass h3 { margin: 0 0 8px; font: 600 10px var(--mono); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }
   .glass p { margin: 0; }
   ul { margin: 0; padding-left: 18px; color: var(--dim); } li { margin-bottom: 4px; }
+  @media (max-width: 700px) { .wrap { padding: 0 16px 40px; } .grid { grid-template-columns: 1fr; } .head { flex-direction: column; align-items: flex-start; } }
 </style>
 </head>
 <body>
 <nav class="topnav">
-  <div class="wordmark"><img class="brand-logo" src="/shared/brand-logo.png" alt="Alex Bloch Live"><span class="sep"></span>AB LIVE&nbsp;<span>HUD</span></div>
+  <a class="wordmark" href="/launcher/"><div><div class="wm-top"><span>AB</span><span class="wm-live">LIVE</span></div><div class="wm-tag">HUD · Broadcast graphics</div></div></a>
   <div class="navpills"><a href="/launcher/">Games</a><a href="/hud/" target="_blank">HUD output</a></div>
   <div class="navicons"><a class="btn sm" href="/launcher/">Back to games</a></div>
 </nav>
@@ -43,7 +44,7 @@
   if (g.setup) { location.replace(g.setup); return; }
   document.title = `${g.name} · HUD setup`;
   document.getElementById('root').innerHTML = `
-    <a class="back" href="/launcher/">← All games</a>
+    <a class="back" href="/launcher/">‹ All games</a>
     <div class="head">
       <div class="art">${g.logo ? `<img src="${esc(g.logo)}" alt="">` : (GAME_ICONS[g.id] || GAME_ICONS._default)}</div>
       <div><span class="chip warn">Coming soon</span><h1>${esc(g.name)} HUD</h1><p class="lead">${esc(g.blurb)}</p></div>

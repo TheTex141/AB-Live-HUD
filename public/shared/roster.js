@@ -15,13 +15,13 @@ window.Roster = (() => {
     @media (max-width: 1150px) { .ro { grid-template-columns: 1fr; } }
     .ro-list { display: flex; flex-direction: column; gap: 6px; }
     .ro-team { all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 10px;
-      border: 1px solid rgba(140,200,255,.14); background: rgba(255,255,255,.03); }
-    .ro-team:hover { border-color: rgba(140,200,255,.4); }
-    .ro-team.on { border-color: #6fb6ff; box-shadow: 0 0 0 2px rgba(111,182,255,.35); }
+      border: 1px solid rgba(255,255,255,0.084); background: rgba(255,255,255,.03); }
+    .ro-team:hover { border-color: rgba(227,20,31,.4); }
+    .ro-team.on { border-color: var(--accent); box-shadow: 0 0 0 2px rgba(227,20,31,.35); }
     .ro-team .lg { width: 34px; height: 34px; border-radius: 8px; display: grid; place-items: center; overflow: hidden; flex: none; font-size: 11px; font-weight: 700; }
     .ro-team .lg img { max-width: 30px; max-height: 30px; }
-    .ro-team .nm { font-weight: 600; } .ro-team .ct { font-size: 12px; color: #8fa0bd; }
-    .ro-tag { font-size: 10px; font-weight: 700; letter-spacing: .06em; padding: 1px 6px; border-radius: 99px; background: rgba(111,182,255,.18); color: #9fcbff; margin-left: 4px; }
+    .ro-team .nm { font-weight: 600; } .ro-team .ct { font-size: 12px; color: var(--dim); }
+    .ro-tag { font-size: 10px; font-weight: 700; letter-spacing: .06em; padding: 1px 6px; border-radius: 99px; background: rgba(255,255,255,0.108); color: var(--text); margin-left: 4px; }
     .ro-ph { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; object-position: top; background: rgba(255,255,255,.06); display: block; cursor: pointer; }
     .ro-flag { width: 24px; height: 18px; border-radius: 2px; object-fit: cover; vertical-align: middle; box-shadow: 0 0 0 1px rgba(255,255,255,.15); }
     .ro table td { vertical-align: middle; }
@@ -60,7 +60,7 @@ window.Roster = (() => {
     const t = team();
     if (!t) return `<div class="card"><p class="hint" style="margin:0">Add a team on the left — or build one from the players in the current match.</p></div>`;
     const rows = (t.players || []).map(p => `<tr data-ro-p="${esc(p.id)}">
-      <td style="width:54px"><label title="Upload photo">${p.photo ? `<img class="ro-ph" src="${esc(p.photo)}" alt="">` : '<span class="ro-ph" style="display:grid;place-items:center;font-size:11px;color:#8fa0bd">Photo</span>'}
+      <td style="width:54px"><label title="Upload photo">${p.photo ? `<img class="ro-ph" src="${esc(p.photo)}" alt="">` : '<span class="ro-ph" style="display:grid;place-items:center;font-size:11px;color:var(--dim)">Photo</span>'}
         <input type="file" accept="image/*" data-ro-photo hidden></label></td>
       <td><input data-ro-f="name" value="${esc(p.name || '')}" placeholder="Display name" style="min-width:130px"></td>
       <td><input data-ro-f="pid" value="${esc(p.pid || '')}" placeholder="${game === 'cs2' ? '7656119…' : 'SteamID64 / Epic ID'}" style="font-family:ui-monospace,monospace;font-size:13px;min-width:180px"></td>

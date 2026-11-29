@@ -50,6 +50,7 @@
     setNode('#f-vmix', !cfg.vmix.enabled ? 'Off' : vm.connected ? 'Connected' : 'Not reachable', !cfg.vmix.enabled ? '' : vm.connected ? 'ok' : 'bad');
     setNode('#f-atem', !cfg.atem.enabled ? 'Off' : at.connected ? 'Connected' : 'Not reachable', !cfg.atem.enabled ? '' : at.connected ? 'ok' : 'bad');
     setNode('#f-mode', { live: 'Live', out_of_game: 'Out of game', replay: 'Replay' }[cfg.mode] || cfg.mode, 'ok');
+    $('#f-mode').parentElement.dataset.mode = cfg.mode;
   }
   function connect() {
     const ws = new WebSocket(`ws://${location.host}/ws`);

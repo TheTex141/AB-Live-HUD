@@ -18,11 +18,11 @@ window.SaveBar = (() => {
     const css = document.createElement('style');
     css.textContent = `
       #savebar { position: fixed; left: 50%; bottom: 18px; transform: translate(-50%, 140%); z-index: 50; display: flex; align-items: center; gap: 12px;
-        padding: 10px 12px 10px 18px; border-radius: 12px; background: rgba(9, 18, 36, .96); border: 1px solid rgba(140, 200, 255, .35);
+        padding: 10px 12px 10px 18px; border-radius: 12px; background: rgba(14, 17, 23, .97); border: 1px solid rgba(227,20,31,.35);
         box-shadow: 0 12px 40px rgba(0,0,0,.5); transition: transform .25s cubic-bezier(.2,.9,.3,1); font-size: 14px; }
       #savebar.show { transform: translate(-50%, 0); }
-      #savebar .n { color: #8fa0bd; }
-      [data-path].dirty, [data-pid].dirty { border-color: #f2c35e !important; box-shadow: 0 0 0 3px rgba(242,195,94,.15) !important; }`;
+      #savebar .n { color: var(--dim); }
+      [data-path].dirty, [data-pid].dirty { border-color: var(--warn) !important; box-shadow: 0 0 0 3px rgba(242,169,59,.15) !important; }`;
     document.head.appendChild(css);
     bar = document.createElement('div');
     bar.id = 'savebar';

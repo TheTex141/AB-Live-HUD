@@ -129,7 +129,7 @@
       ${switcherHint(showV, showA)}</div>
       <h3>Web camera links</h3>
       ${camWarning()}
-      <div class="card">${cfg.layout.cam.show === false ? '<p class="hint" style="margin-top:0;color:var(--warn,#f2c35e)">Player cameras are off on the Show tab, so these aren\'t shown right now.</p>' : ''}<p class="hint" style="margin-top:0">Paste a link per player that shows their camera — for vdo.ninja use the <b>view</b> link (e.g. <code>https://vdo.ninja/?view=abc123</code>). The HUD shows the observed player's link inside the camera box, so no vMix or ATEM input is needed. The control-panel preview and the monitor overlay load only the camera on screen (the style previews load none), so players aren't streaming to lots of extra viewers.</p>
+      <div class="card">${cfg.layout.cam.show === false ? '<p class="hint" style="margin-top:0;color:var(--warn,var(--warn))">Player cameras are off on the Show tab, so these aren\'t shown right now.</p>' : ''}<p class="hint" style="margin-top:0">Paste a link per player that shows their camera — for vdo.ninja use the <b>view</b> link (e.g. <code>https://vdo.ninja/?view=abc123</code>). The HUD shows the observed player's link inside the camera box, so no vMix or ATEM input is needed. The control-panel preview and the monitor overlay load only the camera on screen (the style previews load none), so players aren't streaming to lots of extra viewers.</p>
         <table><thead><tr><th>Player</th><th>Camera link</th><th></th></tr></thead><tbody>${knownPlayers().map(({ id, live, conf }) => `<tr>
           <td style="width:200px"><b>${esc(live?.name || conf.name || '—')}</b></td>
           <td><input data-path="players.${id}.webcam" value="${esc(conf.webcam || '')}" placeholder="https://vdo.ninja/?view=…" style="width:100%"></td>
@@ -142,8 +142,8 @@
     const list = cfg.insecureCamHuds || [];
     if (!list.length) return '';
     const fix = h => { try { const u = new URL(h); return `http://localhost:${u.port || cfg.server.port}${u.pathname}`; } catch (_) { return h; } };
-    return `<div class="card" style="border-color:rgba(255,107,107,.55);background:rgba(255,107,107,.06);margin:0 0 12px">
-      <b style="color:#ff8080">Web cameras can't load in this HUD input</b>
+    return `<div class="card" style="border-color:rgba(255,77,87,.55);background:rgba(255,77,87,.06);margin:0 0 12px">
+      <b style="color:var(--bad)">Web cameras can't load in this HUD input</b>
       <p class="hint" style="margin:6px 0">${list.map(h => `<code>${esc(h)}</code>`).join(' ')} — browsers only let vdo.ninja connect inside a page opened from the <b>same PC</b> (<code>localhost</code>) or over <b>https</b>. Use one of these:</p>
       <ol class="steps" style="margin:0"><li>vMix / OBS on this PC: change the browser input's URL to <code>${esc(fix(list[0]))}</code>.</li>
         <li>vMix on another PC: add each player's link as its own vMix <b>Web Browser</b> input and choose it as that player's <b>vMix camera</b> in the table above — the app switches to it like any other camera.</li></ol></div>`;

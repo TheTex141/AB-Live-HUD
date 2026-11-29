@@ -60,15 +60,15 @@ window.Switchers = (() => {
         <p class="hint" style="margin:8px 0 0">${p.exact ? `Measured from the ${p.game === 'rocketleague' ? 'Rocket League' : 'CS2'} HUD: camera box ${p.rect.w}×${p.rect.h} px at ${p.rect.x}, ${p.rect.y}.`
           : `Estimated from the ${p.game === 'rocketleague' ? 'Rocket League' : 'CS2'} layout settings — open the HUD once (vMix / OBS input or the preview) for exact numbers.`}
           The key comes on air with the HUD's camera box and goes off when it's hidden (no player observed, replays, out of game${p.game === 'rocketleague' ? ', goal stacks' : ''}).
-          ${v && !v.typedMatches && p.rect ? `<br><b style="color:#f2c35e">Typed in with two decimals these make a ${v.typed.w}×${v.typed.h} box at ${v.typed.x}, ${v.typed.y} — a few pixels off the HUD's ${p.rect.w}×${p.rect.h}.</b> With automatic placement on, the app sends the exact values (3 decimals) so it lines up; for a hand-set key, make the HUD camera box ${v.typed.w}×${v.typed.h} (Graphics &amp; fonts) so the two match exactly.` : ''}
-          ${v && !v.aspectOk ? '<b style="color:#f2c35e">The camera box isn\'t 16:9, so the camera will be stretched slightly — set the box to 16:9 (e.g. 288×162) on Graphics &amp; fonts.</b>' : ''}</p>
+          ${v && !v.typedMatches && p.rect ? `<br><b style="color:var(--warn)">Typed in with two decimals these make a ${v.typed.w}×${v.typed.h} box at ${v.typed.x}, ${v.typed.y} — a few pixels off the HUD's ${p.rect.w}×${p.rect.h}.</b> With automatic placement on, the app sends the exact values (3 decimals) so it lines up; for a hand-set key, make the HUD camera box ${v.typed.w}×${v.typed.h} (Graphics &amp; fonts) so the two match exactly.` : ''}
+          ${v && !v.aspectOk ? '<b style="color:var(--warn)">The camera box isn\'t 16:9, so the camera will be stretched slightly — set the box to 16:9 (e.g. 288×162) on Graphics &amp; fonts.</b>' : ''}</p>
       </div></td></tr>`;
   }
-  const PIP_CSS = `.pipbox{padding:12px 14px;border-radius:10px;background:rgba(111,182,255,.06);border:1px solid rgba(111,182,255,.22)}
+  const PIP_CSS = `.pipbox{padding:12px 14px;border-radius:10px;background:rgba(255,255,255,0.036);border:1px solid rgba(255,255,255,0.132)}
     .pip-row td{padding-top:0}.pv-head{margin:10px 0 8px;font-size:13px;color:#b9c7de}
     .pv-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
     .pv{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;background:rgba(0,0,0,.25)}
-    .pv span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#8fa0bd}.pv b{font-size:20px;font-variant-numeric:tabular-nums}.pv b.txt{font-size:15px}.pv i{font-style:normal;font-size:11px;color:#8fa0bd}`;
+    .pv span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}.pv b{font-size:20px;font-variant-numeric:tabular-nums}.pv b.txt{font-size:15px}.pv i{font-style:normal;font-size:11px;color:var(--dim)}`;
   if (!document.getElementById('pip-css')) { const st = document.createElement('style'); st.id = 'pip-css'; st.textContent = PIP_CSS; document.head.appendChild(st); }
 
   function atemHtml() {

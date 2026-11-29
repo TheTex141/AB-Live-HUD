@@ -117,7 +117,7 @@ app.whenReady().then(async () => {
   port = await hud.start();
 
   controlWin = new BrowserWindow({
-    width: 1440, height: 920, minWidth: 560, minHeight: 480, title: `${APP_NAME} v${app.getVersion()}`, backgroundColor: '#050b18', icon: ICON,
+    width: 1440, height: 920, minWidth: 560, minHeight: 480, title: `${APP_NAME} v${app.getVersion()}`, backgroundColor: '#06080C', icon: ICON,
     webPreferences: { preload: path.join(__dirname, 'preload.js') }
   });
   controlWin.loadURL(`http://localhost:${port}/launcher/`);
