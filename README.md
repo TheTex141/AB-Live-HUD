@@ -13,6 +13,20 @@ A desktop app for the CS2 observer PC. It reads CS2's Game State Integration (GS
 - **Kill feed** — top-right, with team-coloured names, weapon, headshot, assist and blind-kill markers; the observed player's kills are highlighted. Position, length, timing and clear-at-round-start are adjustable.
 - **Customisable** — team colours (or CT/T side colours), panel colours, opacity, corner radius, scale, Google or uploaded fonts, logos, player photos, camera-slot position, custom CSS.
 
+## Download / build on GitHub
+
+Ready-built apps are on the repo's **Releases** page:
+- **Windows:** `AB-LIVE-HUD-<version>-win-x64.exe` is the installer, and `AB-LIVE-HUD-<version>-win-portable.exe` runs without installing.
+- **Mac:** `AB-LIVE-HUD-<version>-mac-arm64.dmg` is for Apple Silicon, `…-mac-x64.dmg` for Intel. The Mac app isn't signed, so the first time, right-click it and choose **Open**.
+
+To make a new release:
+1. Bump `version` in `package.json` and add a CHANGELOG row.
+2. Push a tag with that version: `git tag v1.55.0 && git push origin v1.55.0`.
+3. GitHub builds the Windows and Mac apps (about 10 minutes) and publishes them on **Releases** with the notes.
+
+For a test build without a release, use **Actions → Build AB LIVE HUD → Run workflow**; the files appear as downloads on that run.
+`npm test` runs the same smoke test locally. `start.bat` still builds the Windows app on your own PC.
+
 ## Launcher
 
 The app opens on a launcher with a tile per game. Clicking a tile opens that game's HUD setup window (CS2 opens the control panel; the others show a placeholder until their integration is built). Hover a tile and press **Logo** to upload that game's logo. *File → Launcher* (Ctrl+L) or the ‹ next to the name in the control panel goes back.

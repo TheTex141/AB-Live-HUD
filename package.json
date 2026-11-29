@@ -1,7 +1,7 @@
 {
   "name": "ab-live-hud",
   "productName": "AB LIVE HUD",
-  "version": "1.53.0",
+  "version": "1.54.0",
   "description": "AB LIVE HUD \u2014 broadcast HUDs for CS2 and Rocket League with vMix and ATEM camera control",
   "main": "main.js",
   "scripts": {
@@ -9,7 +9,10 @@
     "server": "node server/standalone.js",
     "simulate": "node tools/simulate.js",
     "mock-vmix": "node tools/mock-vmix.js",
-    "dist": "electron-builder --win portable nsis",
+    "test": "node test/run.js",
+    "dist": "electron-builder --win portable nsis --publish never",
+    "dist:win": "electron-builder --win --x64 --publish never",
+    "dist:mac": "electron-builder --mac --arm64 --x64 --publish never",
     "audit": "npm audit"
   },
   "dependencies": {},
@@ -39,7 +42,8 @@
         "nsis",
         "portable"
       ],
-      "icon": "build/icon.ico"
+      "icon": "build/icon.ico",
+      "artifactName": "AB-LIVE-HUD-${version}-win-${arch}.${ext}"
     },
     "npmRebuild": false,
     "nodeGypRebuild": false,
@@ -49,11 +53,24 @@
     },
     "artifactName": "AB-LIVE-HUD-${version}-${arch}.${ext}",
     "nsis": {
-      "shortcutName": "AB LIVE HUD"
+      "shortcutName": "AB LIVE HUD",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
     },
     "portable": {
-      "artifactName": "AB-LIVE-HUD-${version}-portable.${ext}"
-    }
+      "artifactName": "AB-LIVE-HUD-${version}-win-portable.${ext}"
+    },
+    "mac": {
+      "category": "public.app-category.video",
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.png",
+      "artifactName": "AB-LIVE-HUD-${version}-mac-${arch}.${ext}"
+    },
+    "asarUnpack": [
+      "node_modules/@julusian/**"
+    ]
   },
   "optionalDependencies": {
     "atem-connection": "^3.10.3"
