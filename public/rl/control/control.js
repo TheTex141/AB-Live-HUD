@@ -196,6 +196,7 @@
     const host = location.hostname === 'localhost' ? 'THIS-PC-IP' : location.hostname;
     return `<h2>Setup</h2>
       <div class="card" data-auto-setup="rl"></div>
+      <div class="card" data-updates></div>
       <div class="card"><h3 style="margin-top:0">1 · Turn on Rocket League's Stats API (manual)</h3><ol class="steps">
         <li>On the spectator PC, open <code>…\\rocketleague\\TAGame\\Config\\DefaultStatsAPI.ini</code> (or <code>TAStatsAPI.ini</code> if it exists).</li>
         <li>Under <code>[TAGame.MatchStatsExporter_TA]</code> set <code>PacketSendRate=${cfg.rl.packetRate || 120}</code> and keep <code>WebPort=49124</code>. Save, then start Rocket League.</li>

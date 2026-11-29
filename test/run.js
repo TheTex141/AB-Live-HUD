@@ -12,7 +12,7 @@ const ok = (cond, what) => { console.log(`${cond ? 'ok  ' : 'FAIL'} ${what}`); i
 // 1. Syntax of every JS file we ship
 const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e =>
   e.isDirectory() ? (['node_modules', 'dist', '.git'].includes(e.name) ? [] : walk(path.join(d, e.name))) : [path.join(d, e.name)]);
-const js = ['main.js', 'preload.js'].map(f => path.join(root, f))
+const js = ['main.js', 'preload.js', 'updater.js'].map(f => path.join(root, f))
   .concat(walk(path.join(root, 'server')), walk(path.join(root, 'public')), walk(path.join(root, 'tools')))
   .filter(f => f.endsWith('.js'));
 let bad = 0;

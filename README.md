@@ -27,6 +27,15 @@ To make a new release:
 For a test build without a release, use **Actions → Build AB LIVE HUD → Run workflow**; the files appear as downloads on that run.
 `npm test` runs the same smoke test locally. `start.bat` still builds the Windows app on your own PC.
 
+### Updates inside the app
+
+The app checks this repo's newest release when it starts and every 6 hours. **File → Check for updates** (or clicking the version badge on the launcher) checks straight away.
+- **Windows, installed:** new versions download in the background and install when you close the app. You can also press **Restart & update** in the bar at the top. It never restarts by itself, so it can't interrupt a show.
+- **Windows portable and Mac:** a bar says a new version is out, and one click opens the right download. The Mac app can update itself once it's signed.
+- Turn automatic checks or downloads off in **Setup → App updates** (CS2 or Rocket League panel).
+
+An update only reaches people once it's published as a release (not a draft) with a higher version number than the one they have.
+
 ### Signing the apps
 
 The build signs automatically once these **repository secrets** exist (GitHub → Settings → Secrets and variables → Actions → New repository secret). Without them it builds unsigned, as before.

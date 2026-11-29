@@ -2,6 +2,7 @@
 const path = require('path');
 const fs = require('fs');
 const { app, BrowserWindow, globalShortcut, Menu, shell, ipcMain, dialog, screen } = require('electron');
+const updater = require('./updater');
 const { createServer } = require('./server');
 
 let hud, controlWin, overlayWin, port;
@@ -146,6 +147,14 @@ app.whenReady().then(async () => {
   ipcMain.handle('icons:open', () => { const d = path.join(app.getPath('userData'), 'icons', 'weapons'); fs.mkdirSync(d, { recursive: true }); return shell.openPath(d); });
   ipcMain.handle('path:open', (_, p) => shell.showItemInFolder(p));
 
+  // In-app updates (see updater.js). Settings live in the config under "updates".
+  updater.init({ settings: () => hud.store.get().updates || {}, log: m => console.log('[update]', m) });
+  ipcMain.handle('update:state', () => updater.getState());
+  ipcMain.handle('update:check', () => updater.check({ manual: true }));
+  ipcMain.handle('update:download', () => updater.download());
+  ipcMain.handle('update:install', () => updater.install());
+  ipcMain.handle('update:open', () => updater.open());
+
   // Global hotkeys work even while the game has focus.
   globalShortcut.register('F9', () => hud.setMode('live'));
   globalShortcut.register('F10', () => hud.setMode('out_of_game'));
@@ -164,10 +173,23 @@ app.whenReady().then(async () => {
       { label: 'Toggle on-screen overlay', click: toggleOverlay },
       { label: 'Open CS2 GSI config folder', click: () => shell.openPath(cfgSource()) },
       { label: 'Open data folder (assets, icons)', click: () => shell.openPath(app.getPath('userData')) },
+      { type: 'separator' },
+      { label: 'Check for updates…', click: () => checkForUpdatesFromMenu() },
       { type: 'separator' }, { role: 'quit' }
     ] },
     { label: 'View', submenu: [{ role: 'reload' }, { role: 'toggleDevTools' }, { role: 'togglefullscreen' }] }
   ]));
 });
+
+// File > Check for updates: answers with a dialog (the in-app bar shows the details and progress).
+async function checkForUpdatesFromMenu() {
+  const st = await updater.check({ manual: true });
+  const box = o => dialog.showMessageBox(controlWin, { type: 'info', title: 'AB LIVE HUD updates', ...o });
+  if (st.status === 'error') return box({ type: 'warning', message: 'Couldn\'t check for updates', detail: st.error });
+  if (st.status === 'none') return box({ message: `You're on the newest version (${st.current}).` });
+  if (st.mode === 'install') return box({ message: `Version ${st.latest} is downloading.`, detail: 'It installs when you close the app, or press "Restart & update" in the bar at the top once it has downloaded.' });
+  const r = await box({ message: `Version ${st.latest} is available (you have ${st.current}).`, detail: `The ${st.kind} version can't update itself, so download the new one and replace this copy.`, buttons: ['Download', 'Later'], defaultId: 0, cancelId: 1 });
+  if (r.response === 0) updater.open();
+}
 
 app.on('will-quit', () => globalShortcut.unregisterAll());

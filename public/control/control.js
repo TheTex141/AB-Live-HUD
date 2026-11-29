@@ -294,6 +294,7 @@
     const url = `http://${host}:${cfg.server.port}/hud/`;
     return `<h2>Setup</h2>
       <div class="card" data-auto-setup="cs2"></div>
+      <div class="card" data-updates></div>
       ${GameAssets.html()}
       <div class="card"><h3 style="margin-top:0">1 · CS2 game state (manual)</h3><ol class="steps">
         <li>Copy <code>gamestate_integration_customhud.cfg</code> into <code>…\\steamapps\\common\\Counter-Strike Global Offensive\\game\\csgo\\cfg\\</code> on the observer PC. ${window.desktop ? '<button class="small" id="open-cfg">Open file location</button>' : ''}</li>

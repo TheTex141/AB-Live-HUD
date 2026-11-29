@@ -9,5 +9,13 @@ contextBridge.exposeInMainWorld('desktop', {
   showFile: p => ipcRenderer.invoke('path:open', p),
   pickFile: (title, filters) => ipcRenderer.invoke('dialog:file', title, filters),
   openIconsFolder: () => ipcRenderer.invoke('icons:open'),
-  openRadarsFolder: () => ipcRenderer.invoke('radars:open')
+  openRadarsFolder: () => ipcRenderer.invoke('radars:open'),
+  updates: {
+    state: () => ipcRenderer.invoke('update:state'),
+    check: () => ipcRenderer.invoke('update:check'),
+    download: () => ipcRenderer.invoke('update:download'),
+    install: () => ipcRenderer.invoke('update:install'),
+    open: () => ipcRenderer.invoke('update:open'),
+    onChange: cb => { const f = (_, s) => cb(s); ipcRenderer.on('update:changed', f); return () => ipcRenderer.removeListener('update:changed', f); }
+  }
 });

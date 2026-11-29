@@ -57,6 +57,8 @@ jobs:
           path: |
             dist/*.exe
             dist/*.dmg
+            dist/latest*.yml
+            dist/*.blockmap
           if-no-files-found: error
 
   release:

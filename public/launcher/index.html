@@ -56,6 +56,7 @@
 <input type="file" accept="image/*" id="logo-file" hidden>
 <div id="toast"></div>
 <script src="launcher.js"></script>
+<script src="/shared/updates.js"></script>
 <script>setInterval(()=>{const d=new Date(),p=n=>String(n).padStart(2,"0");const e=document.getElementById("tc");if(e)e.textContent=`${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;},500);
 fetch("/api/version").then(r=>r.json()).then(v=>{const e=document.getElementById("app-version");if(e&&v.version)e.textContent="v"+v.version;}).catch(()=>{});</script>
 </body>

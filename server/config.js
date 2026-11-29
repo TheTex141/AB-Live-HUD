@@ -4,6 +4,7 @@ const path = require('path');
 
 const DEFAULTS = {
   server: { port: 1350 },
+  updates: { autoCheck: true, autoDownload: true },   // in-app updates from GitHub Releases (desktop app)
   mode: 'live',                 // live | out_of_game | replay
   hudStyle: 'default',          // CS2 HUD style (folder name)
   teams: {

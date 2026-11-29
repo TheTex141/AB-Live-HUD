@@ -1,7 +1,7 @@
 {
   "name": "ab-live-hud",
   "productName": "AB LIVE HUD",
-  "version": "1.54.0",
+  "version": "1.55.0",
   "description": "AB LIVE HUD \u2014 broadcast HUDs for CS2 and Rocket League with vMix and ATEM camera control",
   "main": "main.js",
   "scripts": {
@@ -15,7 +15,9 @@
     "dist:mac": "electron-builder --mac --arm64 --x64 --publish never",
     "audit": "npm audit"
   },
-  "dependencies": {},
+  "dependencies": {
+    "electron-updater": "^6.6.2"
+  },
   "devDependencies": {
     "electron": "^44.7.0",
     "electron-builder": "^26.17.0"
@@ -26,6 +28,7 @@
     "files": [
       "main.js",
       "preload.js",
+      "updater.js",
       "server/**",
       "public/**",
       "cfg/**",
@@ -72,6 +75,13 @@
     },
     "asarUnpack": [
       "node_modules/@julusian/**"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "TheTex141",
+        "repo": "AB-Live-HUD"
+      }
     ]
   },
   "optionalDependencies": {
