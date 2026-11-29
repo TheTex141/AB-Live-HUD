@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS2 HUD</title>
+<link id="gfonts" rel="stylesheet" href="">
+<link rel="stylesheet" href="hud.css">
+<link rel="stylesheet" href="style.css">
+<style id="font-faces"></style>
+<style id="custom-css"></style>
+</head>
+<body>
+<div id="stage" class="mode-live">
+
+  <!-- Radar (SimpleRadar image + live positions) -->
+  <div id="radar-veto" class="live-only"></div>
+  <div id="radar" class="live-only"><div class="radar-map"><img class="radar-img" alt=""><svg class="radar-fx"></svg><div class="radar-dots"></div></div></div>
+
+  <!-- Kill feed (top-right) -->
+  <div id="killfeed" class="live-only"></div>
+
+  <!-- Top scorebar (live) -->
+  <div id="scorebar" class="live-only"></div>
+  <div id="sb-event" class="live-only"></div>
+  <div id="banner" class="live-only"></div>
+  <div id="plant" class="live-only"></div>
+
+  <!-- Top bar (out of game): series score + veto -->
+  <div id="seriesbar" class="oog-only"></div>
+
+  <!-- Replay: players remaining in the scorebar's spot -->
+  <div id="replaybar" class="replay-only"></div>
+
+  <!-- Bottom: player strip with the observed player's camera between the teams -->
+  <div id="team-left" class="team-strip live-only"></div>
+  <div id="cam" class="live-only"><div class="cam-frame"></div></div>
+  <div id="cambar" class="live-only replay-show"></div>
+  <div id="team-right" class="team-strip live-only"></div>
+</div>
+<script src="/shared/sponsors.js"></script>
+<script src="/shared/webcams.js"></script>
+<script src="/shared/hudcam.js"></script>
+<script src="hud.js"></script>
+</body>
+</html>

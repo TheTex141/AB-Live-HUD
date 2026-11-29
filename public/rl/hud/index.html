@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket League HUD</title>
+<link id="gfonts" rel="stylesheet" href="">
+<link rel="stylesheet" href="hud.css">
+<link rel="stylesheet" href="style.css">
+<style id="font-faces"></style>
+<style id="custom-css"></style>
+</head>
+<body>
+<div id="stage" class="mode-live">
+  <!-- Live + replay -->
+  <div id="list-blue" class="plist lr"></div>
+  <div id="list-orange" class="plist right lr"></div>
+  <div id="scorebug" class="lr"></div>
+  <div id="stacks" class="lr"><div class="stack left"></div><div class="stack right"></div></div>
+  <!-- Live only -->
+  <div id="statfeed" class="live-only"></div>
+  <div id="goal" class="live-only"></div>
+  <div id="pcard" class="live-only"></div>
+  <div id="gauge" class="live-only"></div>
+  <!-- Replay -->
+  <div id="replaybar" class="replay-only"></div>
+  <!-- Out of game -->
+  <div id="seriesbar" class="oog-only"></div>
+</div>
+<script src="/shared/sponsors.js"></script>
+<script src="/shared/webcams.js"></script>
+<script src="/shared/hudcam.js"></script>
+<script src="hud.js"></script>
+</body>
+</html>

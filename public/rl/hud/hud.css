@@ -1,0 +1,160 @@
+:root {
+  --panel: #0b0f1c; --op: .8; --top-op: .5; --text: #fff; --dim: #a3acc2;
+  --blue: #3b8eea; --orange: #f08a24; --gold: #e9c46a;
+  --f-head: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --f-num: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+}
+html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+* { box-sizing: border-box; }
+#stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; color: var(--text);
+  font-family: var(--f-head); font-weight: 700; -webkit-font-smoothing: antialiased; user-select: none; }
+.num { font-family: var(--f-num); font-variant-numeric: tabular-nums; }
+.panel { background: color-mix(in srgb, var(--panel) calc(var(--op) * 100%), transparent); }
+.tpanel { background: color-mix(in srgb, var(--panel) calc(var(--top-op) * 100%), transparent); }
+.white { background: color-mix(in srgb, #fff calc((var(--top-op) + .4) * 100%), transparent); color: #0d1222; }
+svg.i { width: 1em; height: 1em; fill: currentColor; }
+
+/* ---------- mode visibility ---------- */
+.live-only, .lr, .oog-only, .replay-only { transition: opacity .35s, transform .35s; }
+#stage.mode-live .oog-only, #stage.mode-live .replay-only,
+#stage.mode-replay .live-only, #stage.mode-replay .oog-only,
+#stage.mode-out_of_game .live-only, #stage.mode-out_of_game .lr, #stage.mode-out_of_game .replay-only { opacity: 0; pointer-events: none; }
+
+/* ---------- scorebug ---------- */
+#scorebug { position: absolute; top: 0; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; }
+.sb-row { position: relative; }
+.sb-bg { position: absolute; left: 0; top: 0; overflow: visible; }
+.sb-bg .p { fill: color-mix(in srgb, var(--panel) calc(var(--top-op) * 100%), transparent); }
+.sb-bg .s { fill-opacity: .88; }
+.sb-bg .w { fill: color-mix(in srgb, #fff calc((var(--top-op) + .4) * 100%), transparent); }
+.sb-row > div { position: absolute; top: 0; height: 100%; display: flex; align-items: center; justify-content: center; }
+.sb-team { gap: 16px; font-size: 34px; letter-spacing: .5px; }
+.sb-team img { height: 46px; max-width: 64px; object-fit: contain; }
+.sb-score { font-size: 50px; }
+.sb-clock { flex-direction: column; color: #0d1222; }
+.sb-clock .lg { height: 26px; display: flex; align-items: center; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; }
+.sb-clock .lg img { height: 26px; max-width: 150px; object-fit: contain; }
+.sb-clock .t { font-size: 44px; line-height: 40px; }
+.sb-sub { display: flex; align-items: center; gap: 0; }
+.sb-pips { display: flex; gap: 4px; padding: 0 10px; height: 44px; align-items: center; }
+.sb-pips i { width: 20px; height: 10px; background: rgba(255,255,255,.18); transform: skewX(-20deg); }
+.sb-pips i.on { background: var(--c); }
+.sb-info { width: 260px; height: 44px; text-align: center; font-size: 15px; letter-spacing: .8px; text-transform: uppercase; line-height: 19px; padding-top: 3px;
+  clip-path: polygon(0 0, 100% 0, 94% 100%, 6% 100%); }
+.sb-info .dim { color: var(--dim); }
+.sb-info .big { font-size: 18px; }
+.sb-ot { width: 200px; text-align: center; font-size: 16px; letter-spacing: 1.5px; padding: 3px 0; color: #191304;
+  background: color-mix(in srgb, var(--gold) 88%, transparent); clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%); }
+
+/* ---------- team boost lists ---------- */
+.plist { position: absolute; top: 8px; left: 0; width: 360px; display: flex; flex-direction: column; gap: 8px; }
+.plist.right { left: auto; right: 0; }
+.prow { position: relative; height: 58px; padding: 6px 30px 0 16px; display: flex; align-items: flex-start; justify-content: space-between; font-size: 24px; overflow: hidden;
+  clip-path: polygon(0 0, 88% 0, 100% 100%, 0 100%); width: 330px; }
+.plist.right .prow { flex-direction: row-reverse; padding: 6px 16px 0 30px; clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%); margin-left: auto; }
+.prow .nm { display: flex; align-items: center; gap: 8px; }
+/* camera icon on the inside (towards the centre of the screen) on both sides */
+.plist:not(.right) .prow .nm { flex-direction: row-reverse; }
+.prow.panel { background: color-mix(in srgb, var(--panel) calc(var(--list-op, .95) * 100%), transparent); }
+.prow .nm, .prow .b { text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+.prow .b { font-size: 22px; color: var(--c); }
+.prow .track { position: absolute; left: 16px; right: 44px; bottom: 12px; height: 7px; background: rgba(255,255,255,.14); }
+.plist.right .prow .track { left: 44px; right: 16px; }
+.prow .bar { position: absolute; left: 0; top: 0; bottom: 0; background: var(--c); transition: width var(--boost-ms, 180ms) cubic-bezier(.25,.8,.3,1); }
+.plist.right .prow .bar { left: auto; right: 0; }
+.prow.obs { width: 360px; box-shadow: inset 0 0 0 3px var(--c); }
+.prow.obs .cam { width: 22px; height: 22px; color: #fff; }
+.prow.demo { opacity: .5; }
+.prow.demo .b { color: #ff6b6b; font-size: 15px; letter-spacing: 1px; }
+
+/* ---------- stat feed ---------- */
+#statfeed { position: absolute; top: 216px; right: 16px; display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
+.sf { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 14px; font-size: 19px; white-space: nowrap; animation: sf-in .25s ease-out; transition: opacity .35s, transform .35s; border-right: 4px solid var(--c); }
+.sf .ev { font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--dim); }
+.sf.out { opacity: 0; transform: translateX(24px); }
+@keyframes sf-in { from { opacity: 0; transform: translateX(24px); } }
+
+/* ---------- goal banner ---------- */
+#goal { position: absolute; top: 160px; left: 50%; transform: translateX(-50%); display: flex; height: 74px; opacity: 0; transition: opacity .3s; }
+#goal.show { opacity: 1; animation: goal-in .5s cubic-bezier(.2,.9,.3,1.3); }
+#goal .g { padding: 0 26px; display: grid; place-items: center; font-size: 54px; letter-spacing: 3px; background: var(--c); clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%); }
+#goal .info { padding: 6px 22px; display: flex; flex-direction: column; justify-content: center; }
+#goal .who { font-size: 32px; line-height: 32px; }
+#goal .meta { font-size: 16px; color: var(--dim); letter-spacing: 1px; text-transform: uppercase; }
+@keyframes goal-in { from { transform: translateX(-50%) scale(.85); } }
+
+/* ---------- observed player: camera + name + stats (bottom-left) ---------- */
+#pcard { position: absolute; left: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; transition: opacity .3s; }
+#pcard.empty { opacity: 0; }
+#pcard .camf { border: 4px solid var(--c); border-bottom: 0; background: transparent; }
+#pcard .tab { display: flex; align-items: center; justify-content: center; gap: 10px; height: 46px; font-size: 32px; color: #0d1222; background: rgba(255,255,255,.95);
+  clip-path: polygon(0 0, 100% 0, 88% 100%, 0 100%); border-left: 4px solid var(--c); }
+#pcard .tab img { height: 36px; width: 36px; object-fit: cover; border-radius: 50%; }
+#pcard .tab img.flag, .prow .flag { width: 24px; height: 17px; border-radius: 2px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0,0,0,.35); }
+.prow .nm .flag { width: 20px; height: 14px; margin: 0 6px; vertical-align: -1px; }
+#pcard .stats { display: flex; align-items: center; padding: 6px 12px 8px; gap: 0; }
+#pcard .stats .s { display: flex; flex-direction: column; align-items: center; min-width: 58px; }
+#pcard .stats .s span { font-size: 11px; letter-spacing: 1px; color: var(--dim); }
+#pcard .stats .s b { font-size: 28px; line-height: 26px; }
+#pcard .stats .sl { width: 2px; height: 30px; background: var(--c); transform: skewX(-24deg); margin: 0 10px; opacity: .8; }
+
+/* ---------- boost gauge ---------- */
+#gauge { position: absolute; right: 24px; bottom: 16px; width: 230px; height: 230px; transition: opacity .3s; }
+#gauge.empty { opacity: 0; }
+#gauge svg { position: absolute; inset: 0; }
+#gauge .arc { transition: stroke-dasharray var(--boost-ms, 180ms) cubic-bezier(.25,.8,.3,1); }
+#gauge .v { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 6px; }
+#gauge .v b { font-size: 88px; line-height: 76px; color: var(--c); }
+#gauge .v span { font-size: 16px; letter-spacing: 2px; color: var(--dim); }
+#gauge .v img { height: 30px; max-width: 120px; object-fit: contain; margin-top: 6px; }
+
+/* ---------- goal camera stacks ---------- */
+#stacks .stack { position: absolute; display: flex; flex-direction: column; border: 4px solid var(--c); opacity: 0; transform: translateX(var(--from)); transition: opacity .4s, transform .5s cubic-bezier(.2,.8,.2,1); }
+#stacks .stack.left { --from: -60px; } #stacks .stack.right { --from: 60px; }
+#stacks.on .stack { opacity: 1; transform: none; }
+#stacks .cell { flex: 1; position: relative; border-bottom: 3px solid var(--c); }
+#stacks .cell:last-child { border-bottom: 0; }
+#stacks .cell .lbl { position: absolute; left: 0; right: 0; bottom: 0; height: 40px; display: grid; place-items: center; font-size: 30px; color: #0d1222; background: rgba(255,255,255,.95); }
+#stacks.nolabels .lbl { display: none; }
+
+/* ---------- replay (bottom-left) ---------- */
+#replaybar { position: absolute; left: 0; bottom: 0; display: flex; align-items: stretch; height: 72px; --sl: 28px; }
+/* The two blocks share one slanted edge: no overlap, no gap, REPLAY always on top. */
+.rp-tag { position: relative; z-index: 2; padding: 0 calc(var(--sl) + 22px) 0 30px; display: grid; place-items: center; font-size: 36px; letter-spacing: 1px;
+  background: var(--c); color: #fff; text-shadow: 0 2px 3px rgba(0,0,0,.25); clip-path: polygon(0 0, 100% 0, calc(100% - var(--sl)) 100%, 0 100%); }
+.rp-body { position: relative; z-index: 1; display: flex; align-items: center; gap: 22px; margin-left: calc(-1 * var(--sl)); padding: 0 calc(var(--sl) + 18px) 0 calc(var(--sl) + 18px);
+  clip-path: polygon(var(--sl) 0, 100% 0, calc(100% - var(--sl)) 100%, 0 100%); font-size: 32px; }
+.rp-body img { height: 50px; max-width: 64px; object-fit: contain; }
+.rp-body .sp { display: flex; align-items: center; gap: 10px; color: var(--text); }
+.rp-body .sp svg { width: 46px; height: 30px; color: var(--c); }
+.rp-body .sp b { font-size: 40px; }
+.rp-body .sp small { font-size: 24px; }
+
+/* ---------- out of game ---------- */
+#seriesbar { position: absolute; top: 24px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+#stage:not(.mode-out_of_game) #seriesbar { transform: translate(-50%, -14px); }
+.ser-top { display: flex; height: 96px; }
+.ser-team { display: flex; align-items: center; gap: 16px; padding: 0 24px; min-width: 340px; }
+.ser-team.r { flex-direction: row-reverse; }
+.ser-team img { max-height: 62px; max-width: 72px; }
+.ser-team .nm { font-size: 38px; white-space: nowrap; }
+.ser-team .sc { font-size: 72px; margin-left: auto; }
+.ser-team.r .sc { margin-left: 0; margin-right: auto; }
+.ser-strip { width: 12px; background: var(--c); }
+.ser-mid { width: 180px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.ser-mid img { height: 30px; max-width: 150px; object-fit: contain; }
+.ser-mid .bo { font-size: 36px; line-height: 1; }
+.ser-mid .t { font-size: 14px; letter-spacing: 1px; text-transform: uppercase; opacity: .75; }
+.games { display: flex; gap: 6px; }
+.games .gm { width: 110px; padding: 6px 8px; border-top: 3px solid var(--c, var(--dim)); text-align: center; }
+.games .gm span { display: block; font-size: 12px; letter-spacing: 1.5px; color: var(--dim); }
+.games .gm b { font-size: 26px; }
+.games .gm.next b { font-size: 18px; color: var(--gold); }
+
+#stage.goalcams #pcard, #stage.goalcams #gauge { opacity: 0; }
+
+/* default style: which stats show under the player, and the long "BEST OF" text */
+#pcard .stats .s-score, #pcard .stats .s-touches, #pcard .stats .sl-score, #pcard .stats .sl-touches, #pcard .stats .sl-demos { display: none; }
+.sb-info .bo-short { display: none; }
+#pcard .stats .s-goals { order: 1 } #pcard .stats .sl-goals { order: 2 } #pcard .stats .s-assists { order: 3 } #pcard .stats .sl-assists { order: 4 }
+#pcard .stats .s-saves { order: 5 } #pcard .stats .sl-saves { order: 6 } #pcard .stats .s-shots { order: 7 } #pcard .stats .sl-shots { order: 8 } #pcard .stats .s-demos { order: 9 }

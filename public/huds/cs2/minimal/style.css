@@ -1,0 +1,6 @@
+/* Minimal: rounded flat panels, lighter strips. */
+:root { --radius: 8px; --op: .9; }
+#scorebar, .ser-top, #replaybar { border-radius: 8px; overflow: hidden; }
+.card { border-radius: 6px; overflow: hidden; }
+.sb-strip, .ser-strip { width: 6px; }
+.kf { border-radius: 6px; }

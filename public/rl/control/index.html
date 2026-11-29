@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/shared/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket League — AB LIVE HUD</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/control/control.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="/launcher/" title="Back to games"><span class="back">‹</span><img class="brand-logo" src="/shared/brand-logo.png" alt="Alex Bloch Live"><span class="sep"></span>AB LIVE<b>HUD</b><span class="game">ROCKET LEAGUE</span></a>
+  <div class="modes" id="modes">
+    <button data-mode="live">Live <kbd>F9</kbd></button>
+    <button data-mode="out_of_game">Out of game <kbd>F10</kbd></button>
+    <button data-mode="replay">Replay <kbd>F11</kbd></button>
+  </div>
+  <div class="status">
+    <span id="st-rl" class="pill">RL: —</span>
+    <span id="st-vmix" class="pill">vMix: —</span>
+    <span id="st-atem" class="pill">ATEM: —</span>
+  </div>
+</header>
+<div class="wrap">
+  <nav id="tabs">
+    <button data-tab="live" class="on">Show</button>
+    <button data-tab="teams">Teams</button>
+    <button data-tab="roster">Roster</button>
+    <button data-tab="players">Players &amp; cameras</button>
+    <button data-tab="goalcams">Goal cameras</button>
+    <button data-tab="vmix">vMix</button>
+    <button data-tab="atem">ATEM</button>
+    <button data-tab="series">Series</button>
+    <button data-tab="theme">Graphics &amp; fonts</button>
+    <button data-tab="setup">Setup</button>
+  </nav>
+  <main>
+    <section id="tab-live" class="tab on"></section>
+    <section id="tab-teams" class="tab"></section>
+    <section id="tab-roster" class="tab"></section>
+    <section id="tab-players" class="tab"></section>
+    <section id="tab-goalcams" class="tab"></section>
+    <section id="tab-vmix" class="tab"></section>
+    <section id="tab-atem" class="tab"></section>
+    <section id="tab-series" class="tab"></section>
+    <section id="tab-theme" class="tab"></section>
+    <section id="tab-setup" class="tab"></section>
+  </main>
+  <aside>
+    <div class="preview-head">HUD preview <span id="pv-mode"></span></div>
+    <div class="preview"><iframe id="preview" src="/rl/hud/?cams=active" title="HUD preview"></iframe></div>
+    <p class="hint">Checkerboard = transparent. vMix keys this out automatically.</p>
+  </aside>
+</div>
+<div id="toast"></div>
+<script src="/shared/savebar.js"></script>
+<script src="/shared/roster.js"></script>
+<script src="/shared/hud-style.js"></script>
+<script src="/shared/sponsor-editor.js"></script>
+<script src="/shared/overlay-card.js"></script>
+<script src="/shared/switchers.js"></script>
+<script src="/shared/game-setup.js"></script>
+<script src="control.js"></script>
+</body>
+</html>

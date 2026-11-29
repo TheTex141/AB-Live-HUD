@@ -1,0 +1,48 @@
+/* Shared look for the launcher and game setup windows: blue haze glass, ice-blue accent. */
+:root {
+  --bg: #040914; --bg2: #07101f; --glass: rgba(16, 30, 56, .55); --glass-hi: rgba(26, 46, 84, .6);
+  --line: rgba(140, 200, 255, .12); --line-hi: rgba(140, 200, 255, .35);
+  --text: #eef4ff; --dim: #8fa0bd; --mint: #6cc4ff; --mint-2: #3d8bff; --mint-ink: #031024;
+  --warn: #f2c35e; --bad: #ff6b6b;
+  --font: 'Inter', 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background:
+    radial-gradient(1200px 700px at 75% 10%, rgba(80, 150, 255, .22), transparent 60%),
+    radial-gradient(700px 420px at 40% 35%, rgba(150, 190, 255, .07), transparent 70%),
+    radial-gradient(900px 600px at 18% 60%, rgba(24, 64, 150, .28), transparent 65%),
+    linear-gradient(180deg, #060d1c 0%, var(--bg) 70%);
+  background-attachment: fixed;
+  color: var(--text); font: 15px/1.5 var(--font); -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; cursor: pointer; }
+
+.topnav { display: flex; align-items: center; gap: 16px; padding: 12px 40px; }
+.wordmark { font-weight: 700; font-size: 18px; letter-spacing: -.2px; }
+.wordmark { display: flex; align-items: center; }
+.wordmark span { color: var(--mint); }
+.brand-logo { height: 54px; width: auto; display: block; filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .45)); }
+.wordmark .sep, .brand .sep { width: 1px; height: 26px; background: var(--line-hi); margin: 0 14px; }
+.navpills { margin: 0 auto; display: flex; gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 10px; background: rgba(7, 15, 30, .6); }
+.navpills a, .navpills button { padding: 6px 14px; border-radius: 7px; font-size: 13px; color: var(--dim); background: none; border: 0; }
+.navpills a:hover, .navpills button:hover, .navpills .on { color: var(--text); background: rgba(140, 200, 255, .08); }
+.navicons { display: flex; gap: 8px; align-items: center; }
+.icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 9px; border: 1px solid var(--line); background: rgba(7, 15, 30, .6); color: var(--dim); }
+.icon-btn:hover { color: var(--text); border-color: var(--line-hi); }
+.icon-btn svg { width: 17px; height: 17px; }
+
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 14px; border: 1px solid var(--line-hi); background: rgba(7, 15, 30, .5); }
+.btn:hover { border-color: var(--mint); }
+.btn.mint { background: linear-gradient(180deg, #a3dcff, var(--mint-2)); color: var(--mint-ink); border-color: transparent; box-shadow: 0 0 0 1px rgba(108, 196, 255, .25), 0 8px 30px rgba(61, 139, 255, .25); }
+.btn.mint:hover { filter: brightness(1.06); }
+.btn.sm { padding: 7px 14px; font-size: 13px; border-radius: 8px; }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 600; letter-spacing: .4px; text-transform: uppercase; border: 1px solid var(--line); color: var(--dim); }
+.chip::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.chip.ok { color: var(--mint); border-color: rgba(108, 196, 255, .3); }
+.chip.warn { color: var(--warn); border-color: rgba(242, 195, 94, .3); }
+.chip.off { color: var(--dim); }
+.glass { background: var(--glass); border: 1px solid var(--line); border-radius: 14px; backdrop-filter: blur(14px); }

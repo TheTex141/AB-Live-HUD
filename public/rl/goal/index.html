@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rocket League — Goal</title>
+<link id="gfonts" rel="stylesheet" href="">
+<style id="font-faces"></style>
+<style>
+  :root { --panel: #0b0f1c; --op: .85; --text: #fff; --dim: #a3acc2; --blue: #3b8eea; --orange: #f08a24; --gold: #e9c46a;
+    --f-head: 'Barlow Condensed', 'Arial Narrow', 'Roboto Condensed', sans-serif; }
+  html, body { margin: 0; height: 100%; background: transparent; overflow: hidden; }
+  * { box-sizing: border-box; }
+  #stage { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; color: var(--text);
+    font-family: var(--f-head); font-weight: 700; -webkit-font-smoothing: antialiased; }
+  .num { font-variant-numeric: tabular-nums; }
+  #goal { position: absolute; left: 50%; top: var(--y, 380px); transform: translateX(-50%) scale(var(--s, 1)); transform-origin: 50% 0;
+    display: flex; flex-direction: column; align-items: center; pointer-events: none; }
+
+  /* main bar */
+  .bar { display: flex; align-items: stretch; height: 132px; clip-path: inset(0 50% 0 50%); transition: clip-path .55s cubic-bezier(.7,0,.2,1); }
+  #goal.in .bar { clip-path: inset(0 0 0 0); }
+  .tm { width: 170px; display: grid; place-items: center; background: color-mix(in srgb, var(--panel) calc(var(--op) * 100%), transparent); }
+  .tm img { max-width: 120px; max-height: 96px; object-fit: contain; }
+  .tm span { font-size: 46px; }
+  .word { position: relative; padding: 0 64px; display: grid; place-items: center; background: var(--c); overflow: hidden; }
+  .word b { font-size: 118px; letter-spacing: 10px; line-height: 1; transform: translateY(110%); transition: transform .45s .35s cubic-bezier(.2,.9,.3,1.2); text-shadow: 0 4px 0 rgba(0,0,0,.18); }
+  #goal.in .word b { transform: none; }
+  .word::after { content: ''; position: absolute; top: 0; bottom: 0; width: 120px; left: -160px; background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+    transform: skewX(-20deg); }
+  #goal.in .word::after { animation: shine .9s .7s ease-out; }
+  @keyframes shine { to { left: 110%; } }
+  .score { width: 170px; display: grid; place-items: center; font-size: 76px; background: color-mix(in srgb, var(--panel) calc(var(--op) * 100%), transparent); }
+  .score small { display: block; font-size: 16px; letter-spacing: 2px; color: var(--dim); text-align: center; line-height: 1; }
+
+  /* details strip */
+  .info { margin-top: 0; display: flex; align-items: center; height: 58px; padding: 0 30px; gap: 26px; font-size: 30px; white-space: nowrap;
+    background: rgba(255,255,255,.95); color: #0d1222; clip-path: polygon(3% 0, 97% 0, 100% 100%, 0 100%);
+    opacity: 0; transform: translateY(-14px); transition: opacity .3s .55s, transform .4s .55s cubic-bezier(.2,.9,.3,1); }
+  #goal.in .info { opacity: 1; transform: none; }
+  .info .lbl { font-size: 15px; letter-spacing: 2px; color: #5a6476; margin-right: -14px; }
+  .info .sp { color: var(--c); }
+  .info .sep { width: 2px; height: 28px; background: #c8ced8; transform: skewX(-18deg); }
+
+  #goal.out .bar { clip-path: inset(0 50% 0 50%); transition-duration: .4s; }
+  #goal.out .info { opacity: 0; transition-delay: 0s; }
+</style>
+<style id="custom-css"></style>
+</head>
+<body>
+<div id="stage"><div id="goal"></div></div>
+<script>
+(() => {
+  const $ = s => document.querySelector(s);
+  const stage = $('#stage'), el = $('#goal');
+  let cfg = null, st = null, timer = null, outTimer = null;
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const set = (k, v) => document.documentElement.style.setProperty(k, v);
+
+  function colourOf(num) {
+    const r = cfg.rl, t = st && st.connected ? (num === 0 ? st.blue : st.orange) : null;
+    if (r.teams.colourFrom === 'team' && t) return r.teams[t.key].color;
+    if (r.teams.colourFrom === 'game' && t && t.gameColour) return t.gameColour;
+    return num === 0 ? 'var(--blue)' : 'var(--orange)';
+  }
+  function teamFor(num) {
+    if (st && st.connected) return num === 0 ? st.blue : st.orange;
+    const r = cfg.rl.teams, aIsBlue = r.aColour !== 'orange';
+    return { ...(((num === 0) === aIsBlue) ? r.A : r.B), score: 0 };
+  }
+  function applyTheme() {
+    const t = cfg.rl.theme, L = cfg.rl.layout.goal || {};
+    for (const [k, v] of Object.entries({ panel: '--panel', text: '--text', dim: '--dim', blue: '--blue', orange: '--orange', gold: '--gold' })) if (t[k]) set(v, t[k]);
+    set('--op', t.panelOpacity ?? .85);
+    set('--f-head', `'${t.fontHeading}', 'Arial Narrow', 'Roboto Condensed', sans-serif`);
+    set('--y', (L.y ?? 380) + 'px'); set('--s', L.scale ?? 1);
+    const gf = t.googleFonts ? `https://fonts.googleapis.com/css2?family=${t.googleFonts}&display=swap` : '';
+    if ($('#gfonts').getAttribute('href') !== gf) $('#gfonts').setAttribute('href', gf);
+    $('#font-faces').textContent = (t.fontFiles || []).map(f => `@font-face{font-family:'${f.family}';src:url('${f.url}');font-weight:100 900;}`).join('\n');
+    $('#custom-css').textContent = t.goalCss || '';
+    fit();
+  }
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${s})`;
+    stage.style.left = Math.max(0, (innerWidth - 1920 * s) / 2) + 'px';
+    stage.style.top = Math.max(0, (innerHeight - 1080 * s) / 2) + 'px';
+  }
+  addEventListener('resize', fit);
+
+  function show(g) {
+    if (!cfg || !g || !g.scorer || cfg.rl.layout.goalBanner === false) return;
+    const num = g.scorer.TeamNum, team = teamFor(num), c = colourOf(num);
+    let blue = teamFor(0), orange = teamFor(1);
+    if (cfg.rl.teams.flip) [blue, orange] = [orange, blue];   // left team first, like the HUD
+    el.style.setProperty('--c', c);
+    const logo = team.logo ? `<img src="${esc(team.logo)}" alt="">` : `<span>${esc(team.short || team.name || '')}</span>`;
+    el.innerHTML = `
+      <div class="bar">
+        <div class="tm">${logo}</div>
+        <div class="word"><b>GOAL</b></div>
+        <div class="score num"><div>${blue.score ?? ''}<span style="color:var(--dim);margin:0 6px">-</span>${orange.score ?? ''}<small>${esc(blue.short || '')} · ${esc(orange.short || '')}</small></div></div>
+      </div>
+      <div class="info">
+        <span class="lbl">SCORED BY</span><span>${esc(g.scorer.Name)}</span>
+        ${g.assister ? `<i class="sep"></i><span class="lbl">ASSIST</span><span>${esc(g.assister.Name)}</span>` : ''}
+        ${g.speed ? `<i class="sep"></i><span class="sp num">${Math.round(g.speed)} ${esc(cfg.rl.theme.speedUnit || '')}</span>` : ''}
+      </div>`;
+    el.classList.remove('in', 'out'); void el.offsetWidth; el.classList.add('in');
+    clearTimeout(timer); clearTimeout(outTimer);
+    timer = setTimeout(() => { el.classList.add('out'); outTimer = setTimeout(() => { el.classList.remove('in', 'out'); }, 500); },
+      (Number((cfg.rl.layout.goal || {}).holdSec) || 5) * 1000);
+  }
+
+  function connect() {
+    const ws = new WebSocket(`ws://${location.host}/ws`);
+    ws.onmessage = e => {
+      const m = JSON.parse(e.data);
+      if (m.type === 'config') { cfg = m.config; applyTheme(); }
+      else if (m.type === 'rl') st = m.state;
+      else if (m.type === 'rlgoal' && !m.silent) show(m.goal);
+    };
+    ws.onclose = () => setTimeout(connect, 1000);
+  }
+  connect();
+})();
+</script>
+</body>
+</html>

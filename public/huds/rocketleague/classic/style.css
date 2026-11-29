@@ -1,0 +1,70 @@
+/* Classic: rounded dark panels, compact team lists under the top corners, clean stats strip bottom-left. */
+:root { --cl-panel: rgba(18, 22, 30, .88); --cl-panel-2: rgba(28, 33, 44, .92); --cl-r: 10px; }
+
+/* ---------- scorebug ---------- */
+#scorebug { top: 6px; }
+.sb-bg { display: none; }
+.sb-row { height: 62px !important; }
+.sb-row > div { top: 0; height: 100%; }
+.sb-team { background: var(--cl-panel); font-size: 26px; letter-spacing: 1px; gap: 14px; }
+.sb-team img { height: 38px; }
+.sb-team.sb-l { border-radius: var(--cl-r) 0 0 var(--cl-r); justify-content: flex-end; padding-right: 22px; box-shadow: inset -6px 0 0 var(--c); }
+.sb-team.sb-r { border-radius: 0 var(--cl-r) var(--cl-r) 0; justify-content: flex-start; padding-left: 22px; box-shadow: inset 6px 0 0 var(--c); }
+.sb-score { background: var(--cl-panel); font-size: 40px; color: #fff; }
+.sb-clock { background: var(--cl-panel-2); color: #fff !important; top: -6px !important; height: calc(100% + 6px) !important; border-radius: 0 0 var(--cl-r) var(--cl-r); }
+.sb-clock .lg { height: 18px; font-size: 13px; color: #c9d0dc; letter-spacing: 1.5px; }
+.sb-clock .lg img { height: 18px; }
+.sb-clock .t { font-size: 42px; line-height: 40px; }
+
+.sb-sub { margin-top: 8px; gap: 10px; }
+.sb-pips { height: 22px; padding: 0; gap: 6px; }
+.sb-pips i { width: 26px; height: 12px; border-radius: 6px; transform: none; background: rgba(40, 46, 58, .9); }
+.sb-pips i.on { background: var(--c); }
+.sb-info { width: auto; height: 22px; padding: 0 14px; clip-path: none; border-radius: 6px; background: var(--cl-panel) !important;
+  display: flex; align-items: center; font-size: 13px; line-height: 1; }
+.sb-info br, .sb-info .stage, .sb-info .bo-long { display: none; }
+.sb-info .bo-short { display: inline; }
+.sb-info .big { font-size: 13px; letter-spacing: 1px; }
+.sb-info .sep { font-size: 0; } .sb-info .sep::before { content: '-'; font-size: 13px; margin: 0 4px; color: #c9d0dc; }
+.sb-ot { margin-top: 6px; border-radius: 6px; clip-path: none; font-size: 13px; width: auto; padding: 3px 14px; }
+
+/* ---------- team lists (top corners, compact) ---------- */
+.plist { top: 6px !important; left: 6px; width: 300px; gap: 5px; }
+.plist.right { left: auto; right: 6px; }
+.prow, .plist.right .prow { width: 300px !important; height: 40px; padding: 6px 12px 0 16px; font-size: 18px; clip-path: none; border-radius: 6px;
+  background: var(--cl-panel) !important; box-shadow: inset 4px 0 0 var(--c); }
+.plist.right .prow { padding: 6px 16px 0 12px; box-shadow: inset -4px 0 0 var(--c); }
+.prow .b { font-size: 17px; color: #fff; }
+.prow .track { left: 16px; right: 12px; bottom: 7px; height: 4px; background: rgba(255, 255, 255, .12); }
+.plist.right .prow .track { left: 12px; right: 16px; }
+.prow.obs { box-shadow: inset 4px 0 0 var(--c), inset 0 0 0 2px rgba(255, 255, 255, .7); }
+.plist.right .prow.obs { box-shadow: inset -4px 0 0 var(--c), inset 0 0 0 2px rgba(255, 255, 255, .7); }
+.prow.obs .cam { width: 16px; height: 16px; }
+#statfeed { top: 156px !important; }
+
+/* ---------- player (bottom-left): camera + name kept, stats as a clean strip ---------- */
+#pcard .camf { border-radius: var(--cl-r) var(--cl-r) 0 0; border-width: 3px; }
+#pcard .tab { clip-path: none; border-left: 0; border-radius: 0; height: 36px; font-size: 22px; background: var(--cl-panel-2); color: #fff; width: 100% !important;
+  box-shadow: inset 0 -3px 0 var(--c); }
+#pcard .stats { background: transparent !important; padding: 8px 6px 10px; gap: 20px; justify-content: flex-start; }
+#pcard .stats .sl { display: none !important; }
+#pcard .stats .s { min-width: 0; text-shadow: 0 1px 3px rgba(0, 0, 0, .85); }
+#pcard .stats .s b { font-size: 24px; order: -1; }
+#pcard .stats .s span { font-size: 11px; color: #fff; letter-spacing: 1px; }
+#pcard .stats .s-score, #pcard .stats .s-touches { display: flex !important; }
+#pcard .stats .s-demos { display: none !important; }
+#pcard .stats .s-score { order: 1 } #pcard .stats .s-shots { order: 2 } #pcard .stats .s-goals { order: 3 }
+#pcard .stats .s-assists { order: 4 } #pcard .stats .s-saves { order: 5 } #pcard .stats .s-touches { order: 6 }
+
+/* ---------- goal stacks, replay, out of game ---------- */
+#stacks .stack { border-width: 3px; border-radius: var(--cl-r); overflow: hidden; }
+#stacks .cell .lbl { background: var(--cl-panel-2); color: #fff; font-size: 22px; height: 32px; box-shadow: inset 0 -3px 0 var(--c); }
+.rp-tag, .rp-body { clip-path: none !important; }
+.rp-tag { border-radius: 0 var(--cl-r) 0 0; padding: 0 26px; }
+.rp-body { margin-left: 0; padding: 0 26px; background: var(--cl-panel) !important; border-radius: 0 var(--cl-r) 0 0; }
+#replaybar { height: 60px; }
+.ser-team, .ser-mid, .games .gm { border-radius: var(--cl-r); }
+.ser-top { gap: 6px; }
+.ser-strip { display: none; }
+.ser-team { background: var(--cl-panel) !important; box-shadow: inset 6px 0 0 var(--c, transparent); }
+.ser-mid { background: var(--cl-panel-2) !important; color: #fff; }

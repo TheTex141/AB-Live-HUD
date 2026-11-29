@@ -1,0 +1,65 @@
+{
+  "name": "ab-live-hud",
+  "productName": "AB LIVE HUD",
+  "version": "1.52.0",
+  "description": "AB LIVE HUD \u2014 broadcast HUDs for CS2 and Rocket League with vMix and ATEM camera control",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "server": "node server/standalone.js",
+    "simulate": "node tools/simulate.js",
+    "mock-vmix": "node tools/mock-vmix.js",
+    "dist": "electron-builder --win portable nsis",
+    "audit": "npm audit"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "electron": "^44.7.0",
+    "electron-builder": "^26.17.0"
+  },
+  "build": {
+    "appId": "gg.custom.cs2hud",
+    "productName": "AB LIVE HUD",
+    "files": [
+      "main.js",
+      "preload.js",
+      "server/**",
+      "public/**",
+      "cfg/**",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "cfg",
+        "to": "cfg"
+      }
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "icon": "build/icon.ico"
+    },
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "icon": "build/icon.png",
+    "directories": {
+      "buildResources": "build"
+    },
+    "artifactName": "AB-LIVE-HUD-${version}-${arch}.${ext}",
+    "nsis": {
+      "shortcutName": "AB LIVE HUD"
+    },
+    "portable": {
+      "artifactName": "AB-LIVE-HUD-${version}-portable.${ext}"
+    }
+  },
+  "optionalDependencies": {
+    "atem-connection": "^3.10.3"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "author": "Alex Bloch"
+}

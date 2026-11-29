@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/shared/favicon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AB LIVE HUD</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/shared/brand.css">
+<link rel="stylesheet" href="launcher.css">
+<style>.wordmark .ver{margin-left:10px;font-size:11px;font-weight:600;letter-spacing:.06em;color:#8fa0bd;border:1px solid rgba(140,200,255,.25);border-radius:99px;padding:2px 8px;align-self:center}</style>
+</head>
+<body>
+<div class="frame">
+  <nav class="topnav">
+    <div class="wordmark"><img class="brand-logo" src="/shared/brand-logo.png" alt="Alex Bloch Live"><span class="sep"></span>AB LIVE&nbsp;<span>HUD</span><small id="app-version" class="ver"></small></div>
+    <div class="navpills">
+      <a href="#games" class="on">Games</a>
+      <a href="/hud/" target="_blank">HUD output</a>
+      <a href="/control/#setup" id="nav-setup">Setup guide</a>
+    </div>
+    <div class="navicons">
+      <button class="icon-btn" id="open-data" title="Open data folder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></button>
+      <button class="icon-btn" id="overlay" title="Toggle on-screen overlay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></button>
+      <a class="btn mint sm" href="/control/">Open CS2</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Run broadcast graphics<br><span class="hl">for every title</span></h1>
+      <p>Live HUDs, camera switching and replays driven straight from the game — one app for your whole production.</p>
+      <div class="cta">
+        <a class="btn mint" href="/control/">Open CS2 setup</a>
+        <a class="btn" href="/hud/" target="_blank">View HUD output</a>
+      </div>
+    </div>
+    <div class="flow" aria-label="Signal flow">
+      <div class="node n1"><span>Game data</span><b id="f-game">Waiting</b></div>
+      <div class="node n2 hot"><span>AB LIVE HUD</span><b id="f-hud">Ready</b></div>
+      <div class="node n3"><span>vMix</span><b id="f-vmix">Off</b></div>
+      <div class="node n4"><span>ATEM</span><b id="f-atem">Off</b></div>
+      <div class="node n5"><span>On air</span><b id="f-mode">Live</b></div>
+      <svg class="wires" viewBox="0 0 560 330" preserveAspectRatio="none">
+        <path d="M150 62 H230"/><path d="M380 62 C 430 62, 430 140, 300 160"/><path d="M380 62 C 470 62, 470 230, 330 250"/>
+        <path d="M420 175 C 470 180, 470 270, 470 285"/>
+      </svg>
+    </div>
+  </section>
+
+  <section id="games" class="games">
+    <div class="games-head"><h2>Games</h2><span class="dim">Pick a title to open its HUD setup.</span></div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+</div>
+<input type="file" accept="image/*" id="logo-file" hidden>
+<div id="toast"></div>
+<script src="launcher.js"></script>
+<script>fetch("/api/version").then(r=>r.json()).then(v=>{const e=document.getElementById("app-version");if(e&&v.version)e.textContent="v"+v.version;}).catch(()=>{});</script>
+</body>
+</html>

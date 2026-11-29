@@ -1,0 +1,12 @@
+/* Minimal: flat square panels, no slanted edges, solid backgrounds. */
+:root { --top-op: .92; --op: .92; }
+.sb-info, .sb-ot, #goal .g, .rp-tag, .rp-body, #pcard .tab, .sb-team { clip-path: none !important; }
+.sb-info { border-radius: 0 0 6px 6px; }
+.prow, .plist.right .prow { clip-path: none !important; width: 320px; border-radius: 4px; }
+.prow.obs { width: 320px; }
+.plist { gap: 4px; }
+.prow { height: 50px; }
+#pcard .tab { border-left-width: 0; border-bottom: 4px solid var(--c); }
+.rp-body { margin-left: 0; padding-left: 22px; }
+#gauge svg circle:first-child { fill: rgba(11, 15, 28, .92); }
+#stacks .stack { border-width: 3px; }
