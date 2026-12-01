@@ -39,7 +39,7 @@ h1, h2, h3, h4 { font-family: var(--display); color: var(--text); letter-spacing
 /* ---------- AB LIVE wordmark: "AB" + red italic LIVE tag, product name under it */
 .wordmark { display: flex; align-items: center; gap: 10px; }
 .wm-top { display: flex; align-items: center; gap: 6px; font-family: var(--display); font-weight: 800; font-size: 30px; line-height: 1; letter-spacing: .02em; color: #F2F2F2; }
-.wm-live { display: block; padding: 3px 7px 2px; border-radius: 3px; background: var(--accent); color: #fff; font-style: italic; font-size: 22px; line-height: 1; }
+.wm-live { display: block; border-radius: 3px; background: var(--accent); color: #fff; font-style: italic; font-size: 22px; line-height: 1; letter-spacing: .03em; padding: .1em .425em .2em .395em; /* optically centred (true italic) */ }
 .wm-tag { display: block; font-family: var(--display); font-weight: 600; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
 .wordmark.sm .wm-top { font-size: 24px; } .wordmark.sm .wm-live { font-size: 17px; }
 .ver { font: 500 11px var(--mono); color: var(--dim); border: 1px solid var(--line2); border-radius: 3px; padding: 2px 6px; align-self: center; }

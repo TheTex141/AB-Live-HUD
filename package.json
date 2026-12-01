@@ -1,7 +1,7 @@
 {
   "name": "ab-live-hud",
   "productName": "AB LIVE HUD",
-  "version": "1.55.0",
+  "version": "1.56.0",
   "description": "AB LIVE HUD \u2014 broadcast HUDs for CS2 and Rocket League with vMix and ATEM camera control",
   "main": "main.js",
   "scripts": {

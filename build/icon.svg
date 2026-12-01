@@ -25,7 +25,7 @@
   
       <g transform="translate(512 806)">
         <rect x="-118" y="-38" width="236" height="76" rx="16" fill="url(#red)" stroke="#2a0306" stroke-width="6"/>
-        <text x="8" y="22" text-anchor="middle" font-family="DejaVu Sans, Arial" font-weight="700" font-style="italic" font-size="58" fill="#fff" letter-spacing="2">LIVE</text>
+        <text x="0.5" y="21.0" text-anchor="middle" font-family="DejaVu Sans, Arial" font-weight="700" font-style="italic" font-size="58" fill="#fff" letter-spacing="2">LIVE</text>
         <circle cx="-150" cy="0" r="16" fill="#ff2a33"/>
       </g>
       <rect x="250" y="802" width="90" height="8" rx="4" fill="#ff2a33" opacity=".8"/>
