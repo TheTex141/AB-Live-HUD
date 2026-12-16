@@ -1,9 +1,12 @@
-# AB LIVE HUD — changelog
+# AB LIVE Vantage — changelog
+
+Formerly **AB LIVE HUD** (and before that CS2 Broadcast HUD).
 
 Version **1.N.0 = iteration N**: every round of changes bumps the middle number by one.
 
 | Version | Changes |
 |---|---|
+| 1.57.0 | **Renamed to AB LIVE Vantage.** New name in the app, windows, shortcuts and download files. Settings, HUD styles, radars and icons are copied across from the AB LIVE HUD folder on first start (the old folder is left untouched). In-app updates keep working from the same Releases page. |
 | 1.56.0 | **AB LIVE Software icon tidy-up.** The app icon's red LIVE tag is now centred, and the same icon is used across every AB LIVE app and website. The LIVE in the top-left wordmark is optically centred in its red box at every size. |
 | 1.55.0 | **In-app updates** from the GitHub Releases page. The app checks on start and every 6 hours; File → Check for updates or the version badge checks now. Windows (installed) downloads new versions in the background and installs them when the app closes, or straight away with **Restart & update**; it never restarts on its own during a show. Windows portable and Mac show the new version with a one-click download. An App updates card on both Setup tabs can turn off automatic checks and downloads. Releases now also carry the update files (latest.yml, .blockmap). |
 | 1.54.0 | **Builds on GitHub.** A GitHub Actions workflow builds the Windows installer + portable .exe and macOS .dmg files (Apple Silicon + Intel). Run it from the Actions tab, or push a version tag (e.g. `v1.54.0`) to publish them on the Releases page. Every build runs `npm test` first, a smoke test that checks every script and starts the server. |

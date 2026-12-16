@@ -26,7 +26,7 @@
 
   function barHtml() {
     if (!st || hidden === st.status + st.latest) return '';
-    const v = `<b>AB LIVE HUD ${esc(st.latest)}</b>`;
+    const v = `<b>AB LIVE Vantage ${esc(st.latest)}</b>`;
     const x = '<button class="x" data-upd="hide" title="Hide">×</button>';
     switch (st.status) {
       case 'available':
@@ -52,7 +52,7 @@
   }
 
   function cardHtml() {
-    if (!U) return `<h3 style="margin-top:0">App updates</h3><p class="hint">Updates are handled by the AB LIVE HUD desktop app (File → Check for updates).</p>`;
+    if (!U) return `<h3 style="margin-top:0">App updates</h3><p class="hint">Updates are handled by the AB LIVE Vantage desktop app (File → Check for updates).</p>`;
     const s = st || {};
     const line = {
       idle: 'Not checked yet.', checking: 'Checking GitHub…', none: `You're on the newest version.`,

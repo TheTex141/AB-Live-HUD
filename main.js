@@ -1,4 +1,4 @@
-// AB LIVE HUD — Electron shell: starts the HUD server, opens the control panel, on-screen overlay window.
+// AB LIVE Vantage (formerly AB LIVE HUD) — Electron shell: starts the HUD server, opens the control panel, on-screen overlay window.
 const path = require('path');
 const fs = require('fs');
 const { app, BrowserWindow, globalShortcut, Menu, shell, ipcMain, dialog, screen } = require('electron');
@@ -8,16 +8,16 @@ const { createServer } = require('./server');
 let hud, controlWin, overlayWin, port;
 const ICON = path.join(__dirname, 'public', 'shared', 'app-icon.png');
 const HUD_PATH = { cs2: '/hud/', rocketleague: '/rl/hud/' };
-const APP_NAME = 'AB LIVE HUD';
+const APP_NAME = 'AB LIVE Vantage';
 app.setName(APP_NAME);
 
-// The app used to be called "CS2 Broadcast HUD". Settings live in a folder named after the app,
+// The app used to be called "AB LIVE HUD" and before that "CS2 Broadcast HUD". Settings live in a folder named after the app,
 // so on first run under the new name, copy the old folder across (the old one is left untouched).
 function migrateOldData() {
   try {
     const dest = app.getPath('userData');
     if (fs.existsSync(path.join(dest, 'config.json'))) return;
-    for (const old of ['CS2 Broadcast HUD', 'cs2-broadcast-hud']) {
+    for (const old of ['AB LIVE HUD', 'CS2 Broadcast HUD', 'cs2-broadcast-hud']) {
       const src = path.join(app.getPath('appData'), old);
       if (src !== dest && fs.existsSync(path.join(src, 'config.json'))) {
         fs.mkdirSync(dest, { recursive: true });
@@ -184,7 +184,7 @@ app.whenReady().then(async () => {
 // File > Check for updates: answers with a dialog (the in-app bar shows the details and progress).
 async function checkForUpdatesFromMenu() {
   const st = await updater.check({ manual: true });
-  const box = o => dialog.showMessageBox(controlWin, { type: 'info', title: 'AB LIVE HUD updates', ...o });
+  const box = o => dialog.showMessageBox(controlWin, { type: 'info', title: 'AB LIVE Vantage updates', ...o });
   if (st.status === 'error') return box({ type: 'warning', message: 'Couldn\'t check for updates', detail: st.error });
   if (st.status === 'none') return box({ message: `You're on the newest version (${st.current}).` });
   if (st.mode === 'install') return box({ message: `Version ${st.latest} is downloading.`, detail: 'It installs when you close the app, or press "Restart & update" in the bar at the top once it has downloaded.' });

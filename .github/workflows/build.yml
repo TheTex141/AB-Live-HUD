@@ -1,6 +1,6 @@
-name: Build AB LIVE HUD
+name: Build AB LIVE Vantage
 # Builds the Windows installer + portable .exe and macOS .dmg files (Apple Silicon + Intel).
-# Run it from the Actions tab (Build AB LIVE HUD -> Run workflow) to get the files as downloads,
+# Run it from the Actions tab (Build AB LIVE Vantage -> Run workflow) to get the files as downloads,
 # or push a version tag like v1.54.0 to also publish them on the Releases page.
 on:
   push:
@@ -53,7 +53,7 @@ jobs:
           npm run dist:mac
       - uses: actions/upload-artifact@v4
         with:
-          name: AB-LIVE-HUD-${{ runner.os }}
+          name: AB-LIVE-Vantage-${{ runner.os }}
           path: |
             dist/*.exe
             dist/*.dmg

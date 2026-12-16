@@ -75,7 +75,7 @@ function parseSteamXml(xml) {
 }
 async function steamProfile(steamid, { assetsDir, publicDir }) {
   if (!/^\d{17}$/.test(String(steamid || ''))) throw new Error('That isn\'t a SteamID64 (17 digits, e.g. 76561198000000000).');
-  const res = await fetch(`https://steamcommunity.com/profiles/${steamid}/?xml=1`, { headers: { 'User-Agent': 'AB-LIVE-HUD' } });
+  const res = await fetch(`https://steamcommunity.com/profiles/${steamid}/?xml=1`, { headers: { 'User-Agent': 'AB-LIVE-Vantage' } });
   if (!res.ok) throw new Error(`Steam answered ${res.status}`);
   const p = parseSteamXml(await res.text());
   if (p.error) throw new Error(p.error);

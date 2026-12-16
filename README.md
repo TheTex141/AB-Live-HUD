@@ -1,6 +1,8 @@
-# AB LIVE HUD
+# AB LIVE Vantage
 
-> Formerly *CS2 Broadcast HUD*. On first start under the new name the app copies your existing settings, logos, photos and HUD styles across automatically; the old data folder is left in place.
+An esports observer and broadcast HUD desktop app: CS2 and Rocket League HUDs with vMix and ATEM camera following.
+
+> Formerly *AB LIVE HUD* (and before that *CS2 Broadcast HUD*). On first start under the new name the app copies your existing settings, logos, photos and HUD styles across automatically; the old data folder is left in place.
 
 A desktop app for the CS2 observer PC. It reads CS2's Game State Integration (GSI), draws a broadcast HUD, and drives vMix so the observed player's camera follows the observer.
 
@@ -16,15 +18,15 @@ A desktop app for the CS2 observer PC. It reads CS2's Game State Integration (GS
 ## Download / build on GitHub
 
 Ready-built apps are on the repo's **Releases** page:
-- **Windows:** `AB-LIVE-HUD-<version>-win-x64.exe` is the installer, and `AB-LIVE-HUD-<version>-win-portable.exe` runs without installing.
-- **Mac:** `AB-LIVE-HUD-<version>-mac-arm64.dmg` is for Apple Silicon, `…-mac-x64.dmg` for Intel. The Mac app isn't signed, so the first time, right-click it and choose **Open**.
+- **Windows:** `AB-LIVE-Vantage-<version>-win-x64.exe` is the installer, and `AB-LIVE-Vantage-<version>-win-portable.exe` runs without installing.
+- **Mac:** `AB-LIVE-Vantage-<version>-mac-arm64.dmg` is for Apple Silicon, `…-mac-x64.dmg` for Intel. The Mac app isn't signed, so the first time, right-click it and choose **Open**.
 
 To make a new release:
 1. Bump `version` in `package.json` and add a CHANGELOG row.
 2. Push a tag with that version: `git tag v1.55.0 && git push origin v1.55.0`.
 3. GitHub builds the Windows and Mac apps (about 10 minutes) and publishes them on **Releases** with the notes.
 
-For a test build without a release, use **Actions → Build AB LIVE HUD → Run workflow**; the files appear as downloads on that run.
+For a test build without a release, use **Actions → Build AB LIVE Vantage → Run workflow**; the files appear as downloads on that run.
 `npm test` runs the same smoke test locally. `start.bat` still builds the Windows app on your own PC.
 
 ### Updates inside the app
@@ -65,7 +67,7 @@ To add a game: add an entry to `server/games.js` with `setup: '/your-setup-page/
 
 ## Version
 
-Version **1.N.0 = iteration N** — each round of changes bumps the middle number. See [CHANGELOG.md](CHANGELOG.md). The version is shown on the launcher and in the window title, and the installer is named with it (`AB-LIVE-HUD-1.43.0-x64.exe`).
+Version **1.N.0 = iteration N** — each round of changes bumps the middle number. See [CHANGELOG.md](CHANGELOG.md). The version is shown on the launcher and in the window title, and the installer is named with it (`AB-LIVE-Vantage-1.43.0-x64.exe`).
 
 ## Run it
 
@@ -120,7 +122,7 @@ These are Valve's game art, so they aren't shipped with the app — the app take
 - **Automatic:** download the command-line version of **Source 2 Viewer** (free, open source) from https://s2v.app, unzip it, point the app at `Source2Viewer-CLI.exe` and press *Get icons & radars from CS2*. It reads CS2's `pak01_dir.vpk` and imports the weapon/grenade icons (`panorama/images/icons/equipment`), the radar images (`panorama/images/overheadmaps`, including lower levels) and each map's radar calibration (`resource/overviews/*.txt`). Run it again after a CS2 update or map-pool change.
 - **From a folder:** *Import weapon icons…* takes any folder of SVG/PNG files named like `ak47.svg`. *Import radar images…* takes any folder of images with the map in the name (`de_mirage_radar.png`, `de_nuke_lower_radar.png`) — e.g. a SimpleRadar download — and fills in every map at once. Overview `.txt` files in the folder update the calibration too.
 
-- **Drop folders:** files can also be copied straight in. Weapon icons → `%APPDATA%\AB LIVE HUD\icons\weapons\` (reload the HUD input after adding). Radar images → `%APPDATA%\AB LIVE HUD\radars\` — anything there (sub-folders and whole unzipped downloads included) is imported automatically within a few seconds, calibration too if the overview `.txt` files are there. Both folders have an *Open folder* button on the card.
+- **Drop folders:** files can also be copied straight in. Weapon icons → `%APPDATA%\AB LIVE Vantage\icons\weapons\` (reload the HUD input after adding). Radar images → `%APPDATA%\AB LIVE Vantage\radars\` — anything there (sub-folders and whole unzipped downloads included) is imported automatically within a few seconds, calibration too if the overview `.txt` files are there. Both folders have an *Open folder* button on the card.
 - **Ready-made radars from GitHub:** https://github.com/MurkyYT/cs2-map-icons is extracted from the game automatically and kept up to date. *Code → Download ZIP* and unzip it into the radars drop folder (or use *Import radar images…*): every map's radar (including lower levels) and calibration is set in one go. Old/variant maps without calibration data are skipped.
 
 The radar (all CS2 styles) has a **veto strip** on top — finished maps with the winner's logo and score, the live map with the picking team and a red LIVE tag, then the remaining picks / decider — and shows **player photos** as markers (players without a photo keep the numbered dot). Both can be switched off on the Radar tab. **Armour next to health** (Graphics & fonts): helmet = kevlar + helmet, vest = kevlar only; choose icon, icon + armour value, or hidden.

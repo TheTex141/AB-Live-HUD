@@ -10,7 +10,7 @@ window.OverlayCard = (() => {
     const o = getCfg().overlay || {};
     if (!window.desktop) {
       return `<div class="card"><h3 style="margin-top:0">On-screen overlay</h3>
-        <p class="hint">Open the AB LIVE HUD desktop app to show the HUD over the game on this PC's monitor.</p></div>`;
+        <p class="hint">Open the AB LIVE Vantage desktop app to show the HUD over the game on this PC's monitor.</p></div>`;
     }
     const mons = displays || [];
     const showingThis = o.show && (o.game === gameId || (o.game || 'active') === 'active');

@@ -1,12 +1,12 @@
 @echo off
 setlocal
-title AB LIVE HUD - install and build
+title AB LIVE Vantage - install and build
 REM Always run from the folder this file is in (works when double-clicked or run from anywhere).
 cd /d "%~dp0"
 
 echo.
 echo  ============================================
-echo   AB LIVE HUD - install and build
+echo   AB LIVE Vantage - install and build
 echo  ============================================
 echo.
 

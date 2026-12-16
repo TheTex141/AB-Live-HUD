@@ -1,8 +1,8 @@
 {
   "name": "ab-live-hud",
-  "productName": "AB LIVE HUD",
-  "version": "1.56.0",
-  "description": "AB LIVE HUD \u2014 broadcast HUDs for CS2 and Rocket League with vMix and ATEM camera control",
+  "productName": "AB LIVE Vantage",
+  "version": "1.57.0",
+  "description": "AB LIVE Vantage \u2014 esports observer HUDs for CS2 and Rocket League with vMix and ATEM camera control",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -24,7 +24,7 @@
   },
   "build": {
     "appId": "gg.custom.cs2hud",
-    "productName": "AB LIVE HUD",
+    "productName": "AB LIVE Vantage",
     "files": [
       "main.js",
       "preload.js",
@@ -46,7 +46,7 @@
         "portable"
       ],
       "icon": "build/icon.ico",
-      "artifactName": "AB-LIVE-HUD-${version}-win-${arch}.${ext}"
+      "artifactName": "AB-LIVE-Vantage-${version}-win-${arch}.${ext}"
     },
     "npmRebuild": false,
     "nodeGypRebuild": false,
@@ -54,14 +54,14 @@
     "directories": {
       "buildResources": "build"
     },
-    "artifactName": "AB-LIVE-HUD-${version}-${arch}.${ext}",
+    "artifactName": "AB-LIVE-Vantage-${version}-${arch}.${ext}",
     "nsis": {
-      "shortcutName": "AB LIVE HUD",
+      "shortcutName": "AB LIVE Vantage",
       "oneClick": false,
       "allowToChangeInstallationDirectory": true
     },
     "portable": {
-      "artifactName": "AB-LIVE-HUD-${version}-win-portable.${ext}"
+      "artifactName": "AB-LIVE-Vantage-${version}-win-portable.${ext}"
     },
     "mac": {
       "category": "public.app-category.video",
@@ -69,7 +69,7 @@
         "dmg"
       ],
       "icon": "build/icon.png",
-      "artifactName": "AB-LIVE-HUD-${version}-mac-${arch}.${ext}",
+      "artifactName": "AB-LIVE-Vantage-${version}-mac-${arch}.${ext}",
       "hardenedRuntime": true,
       "gatekeeperAssess": false
     },

@@ -53,7 +53,7 @@ async function check({ manual = false } = {}) {
   set({ status: 'checking', error: '' });
   try {
     const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}/releases/latest`, {
-      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'AB-LIVE-HUD' }
+      headers: { Accept: 'application/vnd.github+json', 'User-Agent': 'AB-LIVE-Vantage' }
     });
     if (!r.ok) throw new Error(r.status === 404 ? 'No releases published yet' : `GitHub answered ${r.status}`);
     const rel = await r.json();
