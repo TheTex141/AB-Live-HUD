@@ -19,7 +19,15 @@ let bad = 0;
 for (const f of js) { try { execFileSync(process.execPath, ['--check', f], { stdio: 'pipe' }); } catch (e) { bad++; console.log(String(e.stderr || e.message)); } }
 ok(bad === 0, `${js.length} scripts parse`);
 
-// 2. Server end to end
+// 2. Refresh-assets helpers: git blob ids and which files count as graphics
+{
+  const lib = require(path.join(root, 'server', 'library'));
+  ok(lib.blobSha(Buffer.from('hello\n')) === 'ce013625030ba8dba906f756967f9e9ca394464a', 'asset ids match git');
+  ok(lib.isAsset('public/radars/de_dust2.png') && lib.isAsset('public/radars/de_dust2.txt') && lib.isAsset('public/icons/weapons/ak47.svg')
+    && lib.isAsset('public/flags/countries.json') && !lib.isAsset('public/hud/hud.js') && !lib.isAsset('server/index.js'), 'only graphics are refreshed');
+}
+
+// 3. Server end to end
 (async () => {
   const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ablive-hud-test-'));
   const { createServer } = require(path.join(root, 'server'));
@@ -33,6 +41,9 @@ ok(bad === 0, `${js.length} scripts parse`);
     const v = JSON.parse((await get('/api/version')).text);
     ok(v.version === require(path.join(root, 'package.json')).version, `/api/version = ${v.version}`);
     for (const p of ['/launcher/', '/control/', '/rl/control/', '/hud/', '/rl/hud/', '/shared/brand.css', '/control/control.css'])
+      ok((await get(p)).status === 200, `serves ${p}`);
+    ok(JSON.parse((await get('/api/library/status')).text).running === false, 'refresh-assets status answers');
+    for (const p of ['/shared/asset-refresh.js', '/shared/updates.js', '/shared/app-icon.png', '/icons/weapons/ak47.svg', '/flags/gb.svg'])
       ok((await get(p)).status === 200, `serves ${p}`);
     const cfg = JSON.parse((await get('/api/config')).text);
     ok(cfg && cfg.teams && cfg.theme, 'config has teams and theme');

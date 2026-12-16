@@ -187,8 +187,13 @@ async function checkForUpdatesFromMenu() {
   const box = o => dialog.showMessageBox(controlWin, { type: 'info', title: 'AB LIVE Vantage updates', ...o });
   if (st.status === 'error') return box({ type: 'warning', message: 'Couldn\'t check for updates', detail: st.error });
   if (st.status === 'none') return box({ message: `You're on the newest version (${st.current}).` });
-  if (st.mode === 'install') return box({ message: `Version ${st.latest} is downloading.`, detail: 'It installs when you close the app, or press "Restart & update" in the bar at the top once it has downloaded.' });
-  const r = await box({ message: `Version ${st.latest} is available (you have ${st.current}).`, detail: `The ${st.kind} version can't update itself, so download the new one and replace this copy.`, buttons: ['Download', 'Later'], defaultId: 0, cancelId: 1 });
+  if (st.status === 'ready') {
+    const r = await box({ message: `Version ${st.latest} is downloaded.`, detail: 'Restart now to install it (the HUD goes off air for a few seconds), or it installs when you close the app.', buttons: ['Restart & update', 'Later'], defaultId: 0, cancelId: 1 });
+    if (r.response === 0) updater.install();
+    return;
+  }
+  if (st.mode === 'install') return box({ message: `Version ${st.latest} is downloading.`, detail: 'The bar at the top shows the progress. When it\'s done, press "Restart & update", or it installs when you close the app.' });
+  const r = await box({ message: `Version ${st.latest} is available (you have ${st.current}).`, detail: 'This copy can\'t update itself, so download the new version.', buttons: ['Download', 'Later'], defaultId: 0, cancelId: 1 });
   if (r.response === 0) updater.open();
 }
 

@@ -5,7 +5,7 @@
 (() => {
   const U = window.desktop && window.desktop.updates;
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  let st = null, cfg = { autoCheck: true, autoDownload: true }, hidden = '';
+  let st = null, cfg = { autoCheck: true, autoDownload: true, installOnQuit: true }, hidden = '';
 
   const css = document.createElement('style');
   css.textContent = `
@@ -32,11 +32,11 @@
       case 'available':
         return st.mode === 'install'
           ? `<span class="tag">Update</span><span class="msg">${v} is available.</span><button class="go" data-upd="download">Download update</button>${x}`
-          : `<span class="tag">Update</span><span class="msg">${v} is available. This ${esc(st.kind)} copy can't update itself: download the new version and replace it.</span><button class="go" data-upd="open">Download ${esc(st.kind)} version</button>${x}`;
+          : `<span class="tag">Update</span><span class="msg">${v} is available.</span><button class="go" data-upd="open">Download</button>${x}`;
       case 'downloading':
         return `<span class="tag">Update</span><span class="msg">Downloading ${v}…</span><span class="bar"><i style="width:${st.percent || 0}%"></i></span><span class="msg" style="flex:0">${st.percent || 0}%</span>`;
       case 'ready':
-        return `<span class="tag">Update</span><span class="msg">${v} is ready. It installs when you close the app, or restart now (the HUD goes off air for a few seconds).</span><button class="go" data-upd="install">Restart &amp; update</button>${x}`;
+        return `<span class="tag">Update</span><span class="msg">${v} is ready. Restart now (the HUD goes off air for a few seconds)${cfg.installOnQuit !== false ? ', or it installs when you close the app' : ''}.</span><button class="go" data-upd="install">Restart &amp; update</button>${x}`;
       case 'error':
         return st.manual ? `<span class="tag">Update</span><span class="msg">Couldn't update: ${esc(st.error)}</span><button data-upd="open">Open the releases page</button>${x}` : '';
       default: return '';
@@ -57,12 +57,12 @@
     const line = {
       idle: 'Not checked yet.', checking: 'Checking GitHub…', none: `You're on the newest version.`,
       available: `Version ${esc(s.latest)} is available.`, downloading: `Downloading ${esc(s.latest)}… ${s.percent || 0}%`,
-      ready: `Version ${esc(s.latest)} is downloaded and installs when you close the app.`, error: `Last check failed: ${esc(s.error)}`
+      ready: `Version ${esc(s.latest)} is downloaded. Restart &amp; update to install it${cfg.installOnQuit !== false ? ', or it installs when you close the app' : ''}.`, error: `Last check failed: ${esc(s.error)}`
     }[s.status] || '';
     const when = s.checkedAt ? ` · checked ${new Date(s.checkedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : '';
     const how = s.mode === 'install'
-      ? 'This copy updates itself: new versions download in the background and install when you close the app. It never restarts on its own during a show.'
-      : `This ${esc(s.kind || '')} copy can't replace itself, so the app tells you when there's a new version and opens the download.`;
+      ? `This ${esc(s.kind || '')} copy updates itself: new versions download in the background, then install with Restart &amp; update or when you close the app. It never restarts on its own during a show.`
+      : 'Updates install themselves in the desktop app; this copy only shows the download.';
     return `<div class="row" style="justify-content:space-between;align-items:flex-start;gap:14px">
         <div><h3 style="margin:0 0 4px">App updates</h3><div class="state">Installed ${esc(s.current || '')}${when}</div><div style="margin-top:6px">${line}</div></div>
         <div class="row">${s.status === 'ready' ? '<button class="primary" data-upd="install">Restart &amp; update</button>' : ''}
@@ -70,7 +70,8 @@
           <button data-upd="check" ${['checking', 'downloading'].includes(s.status) ? 'disabled' : ''}>Check now</button></div></div>
       <div class="grid" style="margin-top:12px">
         <label class="chk"><input type="checkbox" data-upd-set="autoCheck" ${cfg.autoCheck !== false ? 'checked' : ''}> Check for updates automatically</label>
-        ${s.mode === 'install' ? `<label class="chk"><input type="checkbox" data-upd-set="autoDownload" ${cfg.autoDownload !== false ? 'checked' : ''}> Download updates in the background</label>` : ''}</div>
+        ${s.mode === 'install' ? `<label class="chk"><input type="checkbox" data-upd-set="autoDownload" ${cfg.autoDownload !== false ? 'checked' : ''}> Download updates in the background</label>
+        <label class="chk"><input type="checkbox" data-upd-set="installOnQuit" ${cfg.installOnQuit !== false ? 'checked' : ''}> Install a downloaded update when I close the app</label>` : ''}</div>
       <p class="hint" style="margin-top:8px">${how} Releases: <a href="#" data-upd="open">github.com/TheTex141/AB-Live-HUD/releases</a></p>`;
   }
   function drawCards() {

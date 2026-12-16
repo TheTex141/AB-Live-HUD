@@ -30,7 +30,7 @@ call npm install
 if errorlevel 1 (
   echo.
   echo  npm install failed - see the messages above.
-  echo  Tip: if the folder path has spaces or apostrophes, move it to e.g. C:\dev\ab-live-hud and try again.
+  echo  Tip: if the folder path has spaces or apostrophes, move it to e.g. C:\dev\ab-live-vantage and try again.
   echo.
   pause
   exit /b 1
@@ -44,7 +44,7 @@ call npm run dist
 if errorlevel 1 (
   echo.
   echo  The build failed - see the messages above.
-  echo  Tip: if it mentions a space in the path, move the folder to e.g. C:\dev\ab-live-hud and try again.
+  echo  Tip: if it mentions a space in the path, move the folder to e.g. C:\dev\ab-live-vantage and try again.
   echo.
   pause
   exit /b 1

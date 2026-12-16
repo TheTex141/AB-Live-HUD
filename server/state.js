@@ -4,19 +4,23 @@ const path = require('path');
 
 // Bomb sites per map, from the game's overview files (public/radars/<map>.txt): radar calibration plus the A / B
 // site positions (0–1 across the radar image). Used to say which site the bomb was planted on.
-const SITES = (() => {
-  const out = {}, dir = path.join(__dirname, '..', 'public', 'radars');
-  let files = [];
-  try { files = fs.readdirSync(dir).filter(f => /\.txt$/i.test(f)); } catch (_) {}
-  for (const f of files) {
-    const t = fs.readFileSync(path.join(dir, f), 'utf8');
-    const n = k => { const m = t.match(new RegExp(`"${k}"\\s+"(-?[\\d.]+)"`, 'i')); return m ? Number(m[1]) : null; };
-    const lower = t.match(/"lower"\s*\{([^}]*)\}/i), split = lower && lower[1].match(/"AltitudeMax"\s+"(-?[\d.]+)"/i);
-    const s = { posX: n('pos_x'), posY: n('pos_y'), scale: n('scale'), A: [n('bombA_x'), n('bombA_y')], B: [n('bombB_x'), n('bombB_y')], splitZ: split ? Number(split[1]) : null };
-    if (s.posX != null && s.scale && s.A[0] != null && s.B[0] != null) out[f.replace(/\.txt$/i, '').toLowerCase()] = s;
+const PUBLIC = path.join(__dirname, '..', 'public');
+let LIBRARY = '';                 // <data>/library: graphics refreshed from GitHub (see library.js), read before PUBLIC
+const SITES = {};
+function loadSites() {
+  for (const k of Object.keys(SITES)) delete SITES[k];
+  for (const dir of [path.join(PUBLIC, 'radars'), LIBRARY && path.join(LIBRARY, 'radars')].filter(Boolean)) {   // library last = wins
+    let files = [];
+    try { files = fs.readdirSync(dir).filter(f => /\.txt$/i.test(f)); } catch (_) {}
+    for (const f of files) {
+      const t = fs.readFileSync(path.join(dir, f), 'utf8');
+      const n = k => { const m = t.match(new RegExp(`"${k}"\\s+"(-?[\\d.]+)"`, 'i')); return m ? Number(m[1]) : null; };
+      const lower = t.match(/"lower"\s*\{([^}]*)\}/i), split = lower && lower[1].match(/"AltitudeMax"\s+"(-?[\d.]+)"/i);
+      const s = { posX: n('pos_x'), posY: n('pos_y'), scale: n('scale'), A: [n('bombA_x'), n('bombA_y')], B: [n('bombB_x'), n('bombB_y')], splitZ: split ? Number(split[1]) : null };
+      if (s.posX != null && s.scale && s.A[0] != null && s.B[0] != null) SITES[f.replace(/\.txt$/i, '').toLowerCase()] = s;
+    }
   }
-  return out;
-})();
+}
 function bombSite(mapKey, pos) {
   const s = SITES[String(mapKey || '').toLowerCase()];
   if (!s || !pos) return '';
@@ -29,17 +33,19 @@ function bombSite(mapKey, pos) {
 }
 
 // Default player images (no photo set): agent portraits in public/agents/CT and public/agents/T.
-const AGENTS = (() => {
-  const out = { CT: [], T: [] };
+const AGENTS = { CT: [], T: [] };
+function loadAgents() {
   for (const side of ['CT', 'T']) {
-    try {
-      out[side] = fs.readdirSync(path.join(__dirname, '..', 'public', 'agents', side))
-        .filter(f => /\.(webp|png|jpe?g)$/i.test(f))
-        .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-    } catch (_) {}
+    const set = new Set();
+    for (const dir of [LIBRARY && path.join(LIBRARY, 'agents', side), path.join(PUBLIC, 'agents', side)].filter(Boolean)) {
+      try { for (const f of fs.readdirSync(dir)) if (/\.(webp|png|jpe?g)$/i.test(f)) set.add(f); } catch (_) {}
+    }
+    AGENTS[side] = [...set].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   }
-  return out;
-})();
+}
+// Point the loaders at <data>/library and (re)read; called at start and after "Refresh assets".
+function useLibrary(dir) { LIBRARY = dir || LIBRARY; loadSites(); loadAgents(); }
+loadSites(); loadAgents();
 // Turns raw CS2 Game State Integration payloads into the shape the HUD draws.
 const WEAPON_NAMES = {
   ak47: 'AK-47', m4a1: 'M4A4', m4a1_silencer: 'M4A1-S', awp: 'AWP', ssg08: 'SSG 08',
@@ -288,4 +294,4 @@ function buildState(gsi, cfg) {
   };
 }
 
-module.exports = { buildState, prettyWeapon, AGENTS };
+module.exports = { buildState, prettyWeapon, AGENTS, SITES, useLibrary };

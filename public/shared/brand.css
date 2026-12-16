@@ -42,6 +42,11 @@ h1, h2, h3, h4 { font-family: var(--display); color: var(--text); letter-spacing
 .wm-live { display: block; border-radius: 3px; background: var(--accent); color: #fff; font-style: italic; font-size: 22px; line-height: 1; letter-spacing: .03em; padding: .1em .425em .2em .395em; /* optically centred (true italic) */ }
 .wm-tag { display: block; font-family: var(--display); font-weight: 600; font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
 .wordmark.sm .wm-top { font-size: 24px; } .wordmark.sm .wm-live { font-size: 17px; }
+/* App lockup: AB LIVE Software icon + wordmark with the app name (same as Oche / Patchbay) */
+.brand-lockup { display: flex; align-items: center; gap: 12px; color: var(--text); }
+.brand-lockup:hover { color: var(--text); }
+.app-icon { width: 40px; height: 40px; border-radius: 8px; display: block; flex: none; box-shadow: 0 4px 14px rgba(0, 0, 0, .45); }
+.brand .app-icon { width: 34px; height: 34px; border-radius: 7px; }
 .ver { font: 500 11px var(--mono); color: var(--dim); border: 1px solid var(--line2); border-radius: 3px; padding: 2px 6px; align-self: center; }
 
 /* ---------- top bar (launcher / game pages) */

@@ -1,9 +1,10 @@
 name: Build AB LIVE Vantage
-# Builds the Windows installer + portable .exe and macOS .dmg files (Apple Silicon + Intel).
-# Run it from the Actions tab (Build AB LIVE Vantage -> Run workflow) to get the files as downloads,
-# or push a version tag like v1.54.0 to also publish them on the Releases page.
+# Builds a universal macOS .dmg (Apple Silicon + Intel in one) and the Windows installer + portable .exe.
+# Every push to main builds. If package.json has a version with no release yet, the files are published as a
+# GitHub Release tagged v<version> (that's what the app's updater installs). Run it by hand from the Actions tab too.
 on:
   push:
+    branches: [main]
     tags: ['v*']
   workflow_dispatch:
 
@@ -15,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [windows-latest, macos-latest]
+        os: [macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -23,18 +24,11 @@ jobs:
         with: { node-version: 22 }
       - run: npm install --no-audit --no-fund
       - run: npm test
+
       # Signing is automatic once the certificates are saved as repository secrets
-      # (Settings -> Secrets and variables -> Actions). Without them the apps are built unsigned.
-      - name: Build Windows (installer + portable)
-        if: runner.os == 'Windows'
-        shell: bash
-        env:
-          WIN_CSC_LINK: ${{ secrets.WIN_CERT_PFX_BASE64 }}
-          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CERT_PASSWORD }}
-        run: |
-          if [ -z "$WIN_CSC_LINK" ]; then unset WIN_CSC_LINK WIN_CSC_KEY_PASSWORD; echo "No Windows certificate saved: building unsigned."; else echo "Signing with the saved Windows certificate."; fi
-          npm run dist:win
-      - name: Build macOS (arm64 + x64)
+      # (Settings -> Secrets and variables -> Actions, see README). Without them: unsigned Windows,
+      # ad-hoc signed Mac (enough for local-network access to vMix / ATEM).
+      - name: Build macOS (universal)
         if: runner.os == 'macOS'
         env:
           CSC_LINK: ${{ secrets.MAC_CERT_P12_BASE64 }}
@@ -43,32 +37,68 @@ jobs:
           APPLE_APP_SPECIFIC_PASSWORD: ${{ secrets.APPLE_APP_SPECIFIC_PASSWORD }}
           APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
         run: |
-          if [ -z "$CSC_LINK" ]; then
-            unset CSC_LINK CSC_KEY_PASSWORD; export CSC_IDENTITY_AUTO_DISCOVERY=false
-            echo "No Developer ID certificate saved: building unsigned."
-          else
-            echo "Signing with the saved Developer ID certificate."
-          fi
-          if [ -z "$APPLE_ID" ] || [ -z "$CSC_LINK" ]; then unset APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; else echo "Notarizing with Apple."; fi
+          if [ -z "$CSC_LINK" ]; then unset CSC_LINK CSC_KEY_PASSWORD; export CSC_IDENTITY_AUTO_DISCOVERY=false; echo "No Developer ID saved: ad-hoc signed build."; fi
+          if [ -z "$APPLE_ID" ] || [ -z "$CSC_LINK" ]; then unset APPLE_ID APPLE_APP_SPECIFIC_PASSWORD APPLE_TEAM_ID; fi
           npm run dist:mac
+      - name: Build Windows (installer + portable)
+        if: runner.os == 'Windows'
+        shell: bash
+        env:
+          WIN_CSC_LINK: ${{ secrets.WIN_CERT_PFX_BASE64 }}
+          WIN_CSC_KEY_PASSWORD: ${{ secrets.WIN_CERT_PASSWORD }}
+        run: |
+          if [ -z "$WIN_CSC_LINK" ]; then unset WIN_CSC_LINK WIN_CSC_KEY_PASSWORD; echo "No Windows certificate saved: unsigned build."; fi
+          npm run dist:win
       - uses: actions/upload-artifact@v4
         with:
-          name: AB-LIVE-Vantage-${{ runner.os }}
+          name: Vantage-${{ runner.os }}
+          # latest.yml + blockmaps let copies on 1.55–1.57 (which used electron-updater on Windows) update too.
           path: |
-            dist/*.exe
             dist/*.dmg
+            dist/*.exe
             dist/latest*.yml
             dist/*.blockmap
           if-no-files-found: error
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
     needs: build
     runs-on: ubuntu-latest
     steps:
+      - uses: actions/checkout@v4
+      - name: Work out version
+        id: v
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V="v$(node -p "require('./package.json').version")"
+          echo "tag=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "$V" >/dev/null 2>&1; then echo "exists=true" >> "$GITHUB_OUTPUT"; else echo "exists=false" >> "$GITHUB_OUTPUT"; fi
+          echo "Version $V"
       - uses: actions/download-artifact@v4
+        if: steps.v.outputs.exists == 'false'
         with: { path: out, merge-multiple: true }
+      - name: Release notes from the changelog
+        if: steps.v.outputs.exists == 'false'
+        run: |
+          V="${{ steps.v.outputs.tag }}"; V="${V#v}"
+          grep -m1 "^| $V |" CHANGELOG.md | sed -E 's/^\| [^|]+ \| (.*) \|$/\1/' > notes.md || true
+          cat >> notes.md <<'EOF'
+
+          ## Download
+          | Platform | File |
+          |---|---|
+          | Mac (Apple Silicon or Intel) | `…-mac-universal.dmg` |
+          | Windows installer | `…-win-x64.exe` |
+          | Windows portable (no install) | `…-win-portable.exe` |
+
+          Already have Vantage 1.55 or newer? It updates itself (File → Check for updates).
+
+          **Until the builds are signed:** Mac: open it once, then System Settings → Privacy & Security → **Open Anyway**. Windows: SmartScreen → **More info → Run anyway**.
+          EOF
       - uses: softprops/action-gh-release@v2
+        if: steps.v.outputs.exists == 'false'
         with:
+          tag_name: ${{ steps.v.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: AB LIVE Vantage ${{ steps.v.outputs.tag }}
           files: out/*
-          generate_release_notes: true
+          body_path: notes.md

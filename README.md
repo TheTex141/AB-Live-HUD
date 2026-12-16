@@ -19,24 +19,35 @@ A desktop app for the CS2 observer PC. It reads CS2's Game State Integration (GS
 
 Ready-built apps are on the repo's **Releases** page:
 - **Windows:** `AB-LIVE-Vantage-<version>-win-x64.exe` is the installer, and `AB-LIVE-Vantage-<version>-win-portable.exe` runs without installing.
-- **Mac:** `AB-LIVE-Vantage-<version>-mac-arm64.dmg` is for Apple Silicon, `…-mac-x64.dmg` for Intel. The Mac app isn't signed, so the first time, right-click it and choose **Open**.
+- **Mac:** `AB-LIVE-Vantage-<version>-mac-universal.dmg` works on Apple Silicon and Intel. Until it has a Developer ID signature, open it once, then System Settings → Privacy & Security → **Open Anyway**.
 
 To make a new release:
 1. Bump `version` in `package.json` and add a CHANGELOG row.
-2. Push a tag with that version: `git tag v1.55.0 && git push origin v1.55.0`.
-3. GitHub builds the Windows and Mac apps (about 10 minutes) and publishes them on **Releases** with the notes.
+2. Push to `main`.
+3. GitHub builds the Windows and Mac apps (about 10 minutes) and, because that version has no release yet, publishes it on **Releases** with the CHANGELOG row as notes. Installed copies pick it up through their updater.
 
 For a test build without a release, use **Actions → Build AB LIVE Vantage → Run workflow**; the files appear as downloads on that run.
 `npm test` runs the same smoke test locally. `start.bat` still builds the Windows app on your own PC.
 
+### Refresh assets
+
+**Refresh assets** pulls every graphic from this repo in one click: map radars with their calibration, weapon and HUD icons, agent portraits, flags, game logos and HUD style images. Find it in the launcher's top bar (↻), or on the Setup and Roster tabs.
+- Only missing or changed files download; they go into `<data folder>/library/` and are used ahead of the built-in copies.
+- Your own uploads, imported icons and custom radars are never overwritten. A map that has no radar yet is set up automatically.
+- Saved roster players with a SteamID64 but no photo get their Steam picture (and country, if empty).
+- Only graphics are refreshed. Code and layouts come with app updates, so a newer repo can't break an older app.
+
+To fix a missing graphic for everyone, add or replace it under `public/` in this repo and push. Everyone gets it with their next **Refresh assets**.
+
 ### Updates inside the app
 
 The app checks this repo's newest release when it starts and every 6 hours. **File → Check for updates** (or clicking the version badge on the launcher) checks straight away.
-- **Windows, installed:** new versions download in the background and install when you close the app. You can also press **Restart & update** in the bar at the top. It never restarts by itself, so it can't interrupt a show.
-- **Windows portable and Mac:** a bar says a new version is out, and one click opens the right download. The Mac app can update itself once it's signed.
-- Turn automatic checks or downloads off in **Setup → App updates** (CS2 or Rocket League panel).
+- New versions download in the background on **Mac, Windows and Windows portable**, then install with **Restart & update**, or quietly when you close the app.
+- It never restarts by itself, so it can't interrupt a show.
+- Turn automatic checks, downloads or install-on-close off in **Setup → App updates** (CS2 or Rocket League panel).
+- The Mac app has to be in a folder it can write to (Applications) to update itself.
 
-An update only reaches people once it's published as a release (not a draft) with a higher version number than the one they have.
+**Releases are automatic:** every push to `main` builds the apps, and when `package.json` has a version that has no release yet, the build publishes it as `v<version>` with notes from the CHANGELOG. To ship an update: bump the version, add a CHANGELOG row, push.
 
 ### Signing the apps
 
@@ -81,7 +92,7 @@ npm run dist         # builds a Windows installer + portable .exe into dist/
 
 On Windows you can also just double-click **start.bat**: it checks Node.js is installed, runs `npm install` and `npm run dist`, then opens the `dist` folder.
 
-Building notes: the build doesn't recompile native modules (`npmRebuild: false`). The only native module comes in with the ATEM library and isn't needed for switching. If a build ever fails with *"Attempting to build a module with a space in the path"*, move the project to a folder with no spaces or apostrophes (e.g. `C:\dev\ab-live-hud`). Building also downloads Electron and NSIS from GitHub once; a timeout there means the network/firewall is blocking it.
+Building notes: the build doesn't recompile native modules (`npmRebuild: false`). The only native module comes in with the ATEM library and isn't needed for switching. If a build ever fails with *"Attempting to build a module with a space in the path"*, move the project to a folder with no spaces or apostrophes (e.g. `C:\dev\ab-live-vantage`). Building also downloads Electron and NSIS from GitHub once; a timeout there means the network/firewall is blocking it.
 
 No-Electron option: `npm run server` runs the same server, then open `http://localhost:1350/control/` in a browser.
 

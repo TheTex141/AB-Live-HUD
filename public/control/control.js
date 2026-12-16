@@ -294,6 +294,7 @@
     const url = `http://${host}:${cfg.server.port}/hud/`;
     return `<h2>Setup</h2>
       <div class="card" data-auto-setup="cs2"></div>
+      <div class="card" data-asset-refresh></div>
       <div class="card" data-updates></div>
       ${GameAssets.html()}
       <div class="card"><h3 style="margin-top:0">1 · CS2 game state (manual)</h3><ol class="steps">

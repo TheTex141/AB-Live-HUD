@@ -4,7 +4,8 @@ const http = require('http');
 const fs = require('fs');
 const { WebSocketServer } = require('./ws');
 const { ConfigStore } = require('./config');
-const { buildState, AGENTS, prettyWeapon } = require('./state');
+const { buildState, AGENTS, prettyWeapon, useLibrary } = require('./state');
+const library = require('./library');
 const { VmixController } = require('./vmix');
 const { AtemController, pipFromRect } = require('./atem');
 const { KillFeed } = require('./killfeed');
@@ -19,6 +20,10 @@ const MODES = ['live', 'out_of_game', 'replay'];
 
 function createServer({ dataDir, publicDir = path.join(__dirname, '..', 'public'), log = console.log }) {
   const store = new ConfigStore(dataDir);
+  // Graphics refreshed from GitHub ("Refresh assets") live here and are served ahead of the built-in public/ files.
+  const libDir = path.join(dataDir, 'library');
+  const pub = (...parts) => library.dirsFor(libDir, publicDir, ...parts);
+  useLibrary(libDir);
   // The old default CT / T colours were the same blue / red as the default team colours, so switching to side
   // colours looked like nothing happened. Installs still on those old defaults get the new CT blue / T gold.
   { const th = store.get().theme || {};
@@ -357,8 +362,8 @@ function createServer({ dataDir, publicDir = path.join(__dirname, '..', 'public'
   // Each game's HUD can come in several styles. A style is a folder; any file it doesn't have falls back
   // to the default HUD, so a style can be as small as one style.css. Built-in styles live in
   // public/huds/<game>/<style>/, your own in <data folder>/huds/<game>/<style>/.
-  const HUD_GAMES = { cs2: { path: '/hud', def: path.join(publicDir, 'hud'), key: c => c.hudStyle },
-                      rocketleague: { path: '/rl/hud', def: path.join(publicDir, 'rl', 'hud'), key: c => c.rl.hudStyle } };
+  const HUD_GAMES = { cs2: { path: '/hud', def: pub('hud'), key: c => c.hudStyle },
+                      rocketleague: { path: '/rl/hud', def: pub('rl', 'hud'), key: c => c.rl.hudStyle } };
   const userHudDir = path.join(dataDir, 'huds');
   for (const g of Object.keys(HUD_GAMES)) fs.mkdirSync(path.join(userHudDir, g), { recursive: true });
   const readme = path.join(userHudDir, 'README.txt');
@@ -373,9 +378,9 @@ function createServer({ dataDir, publicDir = path.join(__dirname, '..', 'public'
     ''].join('\r\n'));
   function styleDirs(game, styleId) {
     const id = String(styleId ?? (HUD_GAMES[game].key(store.get()) || 'default')).replace(/[^\w.-]/g, '');
-    if (!id || id === 'default') return [HUD_GAMES[game].def];
+    if (!id || id === 'default') return HUD_GAMES[game].def;
     const user = path.join(userHudDir, game, id), builtIn = path.join(publicDir, 'huds', game, id);
-    return [fs.existsSync(user) ? user : builtIn, HUD_GAMES[game].def];
+    return [...(fs.existsSync(user) ? [user] : [path.join(libDir, 'huds', game, id), builtIn]), ...HUD_GAMES[game].def];
   }
   function listStyles(game) {
     const out = [{ id: 'default', name: 'Default', description: 'The standard HUD', source: 'built-in' }];
@@ -406,7 +411,7 @@ function createServer({ dataDir, publicDir = path.join(__dirname, '..', 'public'
     res.sendStatus(404);
   });
 
-  app.static('/rl', path.join(publicDir, 'rl'));
+  app.static('/rl', ...pub('rl'));
 
   // ---------- one-click game setup (only from this PC) ----------
   const GSI_TEMPLATE = path.join(__dirname, '..', 'cfg', installer.GSI_NAME);
@@ -435,6 +440,46 @@ function createServer({ dataDir, publicDir = path.join(__dirname, '..', 'public'
   } catch (_) {}
   const assetsChanged = () => { broadcast({ type: 'config', config: publicConfig() }); broadcast({ type: 'assets' }); };
   // Roster: pull a player's name, avatar and country from their public Steam profile (needs internet on this PC).
+  // ---------- Refresh assets: every graphic from GitHub + missing roster photos from Steam ----------
+  let refreshing = null, lastRefresh = null;
+  async function refreshAssets() {
+    const progress = p => broadcast({ type: 'library', progress: p });
+    const res = await library.sync({ publicDir, libDir, onProgress: progress });
+    useLibrary(libDir);
+    let maps = [];
+    try { if (fs.existsSync(path.join(libDir, 'radars'))) maps = gameAssets.importRadars(path.join(libDir, 'radars'), store, { onlyMissing: true }).maps; } catch (_) {}
+    // Saved players with a SteamID64 but no photo: fetch their Steam picture (and country if empty).
+    progress({ phase: 'photos' });
+    const photos = { updated: [], failed: [] };
+    const fill = async teams => {
+      let changed = false;
+      for (const t of teams || []) for (const p of t.players || []) {
+        const sid = (String(p.pid || '').match(/\b(7656\d{13})\b/) || [])[1];
+        if (!sid || p.photo) continue;
+        try {
+          const prof = await roster.steamProfile(sid, { assetsDir: store.assetsDir, publicDir });
+          if (prof.photo) { p.photo = prof.photo; if (!p.country && prof.country) p.country = prof.country; photos.updated.push(p.name || sid); changed = true; }
+          else photos.failed.push(`${p.name || sid} (no public Steam picture)`);
+        } catch (e) { photos.failed.push(`${p.name || sid} (${e.message})`); }
+      }
+      return changed;
+    };
+    const c = store.get();
+    const cs = JSON.parse(JSON.stringify(c.roster || { teams: [] })), rl = JSON.parse(JSON.stringify((c.rl && c.rl.roster) || { teams: [] }));
+    if (await fill(cs.teams)) store.replace('roster', cs);
+    if (await fill(rl.teams)) store.patch({ rl: { roster: rl } });
+    lastRefresh = { ...res, maps, photos };
+    log(`Refresh assets: ${res.updated.length} graphics updated, ${maps.length} maps added, ${photos.updated.length} photos`);
+    broadcast({ type: 'config', config: publicConfig() });
+    broadcast({ type: 'assets' });                 // HUD pages reload their icons
+    progress({ phase: 'done' });
+    return lastRefresh;
+  }
+  app.post('/api/library/refresh', guard(async () => {
+    if (!refreshing) refreshing = refreshAssets().finally(() => { refreshing = null; });
+    return refreshing;
+  }));
+  app.get('/api/library/status', (_, res) => res.json({ running: !!refreshing, last: lastRefresh, folder: libDir }));
   app.post('/api/steam/profile', guard(req => roster.steamProfile(String(req.body?.steamid || '').trim(), { assetsDir: store.assetsDir, publicDir })));
   // HUD pages report whether they can show web-link cameras (see public/shared/webcams.js).
   app.post('/api/hudclient', (req, res) => {
@@ -474,6 +519,7 @@ function createServer({ dataDir, publicDir = path.join(__dirname, '..', 'public'
   // Radars shipped with the app (public/radars) fill in any map that doesn't have an image yet.
   try {
     const r = gameAssets.importRadars(path.join(publicDir, 'radars'), store, { onlyMissing: true });
+    if (fs.existsSync(path.join(libDir, 'radars'))) { const l = gameAssets.importRadars(path.join(libDir, 'radars'), store, { onlyMissing: true }); r.maps.push(...l.maps); }
     if (r.maps.length) log(`Built-in radars added for: ${r.maps.join(', ')}`);
   } catch (e) { log('Built-in radars: ' + e.message); }
   setTimeout(checkRadarDrop, 1500);
@@ -588,16 +634,16 @@ function createServer({ dataDir, publicDir = path.join(__dirname, '..', 'public'
     res.json({ ok: true });
   });
 
-  app.static('/hud', path.join(publicDir, 'hud'));
-  app.static('/control', path.join(publicDir, 'control'));
+  app.static('/hud', ...pub('hud'));
+  app.static('/control', ...pub('control'));
   app.static('/assets', store.assetsDir);
-  app.static('/icons', path.join(dataDir, 'icons'), path.join(publicDir, 'icons'));
-  app.static('/launcher', path.join(publicDir, 'launcher'));
-  app.static('/shared', path.join(publicDir, 'shared'));
-  app.static('/flags', path.join(publicDir, 'flags'));
+  app.static('/icons', path.join(dataDir, 'icons'), ...pub('icons'));
+  app.static('/launcher', ...pub('launcher'));
+  app.static('/shared', ...pub('shared'));
+  app.static('/flags', ...pub('flags'));
   app.get('/api/agents', (_, res) => res.json(AGENTS));
-  app.static('/agents', path.join(dataDir, 'agents'), path.join(publicDir, 'agents'));   // your own set in <data>/agents/CT|T overrides the built-in one
-  app.static('/game', path.join(publicDir, 'game'));
+  app.static('/agents', path.join(dataDir, 'agents'), ...pub('agents'));   // your own set in <data>/agents/CT|T overrides the built-in one
+  app.static('/game', ...pub('game'));
   app.get('/', (_, res) => res.redirect('/launcher/'));
   const APP_VERSION = (() => { try { return require('../package.json').version; } catch (_) { return ''; } })();
   app.get('/api/version', (_, res) => res.json({ version: APP_VERSION }));

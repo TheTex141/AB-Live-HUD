@@ -1,7 +1,7 @@
 {
   "name": "ab-live-hud",
   "productName": "AB LIVE Vantage",
-  "version": "1.57.0",
+  "version": "1.58.0",
   "description": "AB LIVE Vantage \u2014 esports observer HUDs for CS2 and Rocket League with vMix and ATEM camera control",
   "main": "main.js",
   "scripts": {
@@ -12,11 +12,8 @@
     "test": "node test/run.js",
     "dist": "electron-builder --win portable nsis --publish never",
     "dist:win": "electron-builder --win --x64 --publish never",
-    "dist:mac": "electron-builder --mac --arm64 --x64 --publish never",
+    "dist:mac": "electron-builder --mac --publish never",
     "audit": "npm audit"
-  },
-  "dependencies": {
-    "electron-updater": "^6.6.2"
   },
   "devDependencies": {
     "electron": "^44.7.0",
@@ -66,12 +63,28 @@
     "mac": {
       "category": "public.app-category.video",
       "target": [
-        "dmg"
+        {
+          "target": "dmg",
+          "arch": [
+            "universal"
+          ]
+        }
       ],
       "icon": "build/icon.png",
-      "artifactName": "AB-LIVE-Vantage-${version}-mac-${arch}.${ext}",
+      "artifactName": "AB-LIVE-Vantage-${version}-mac-universal.${ext}",
       "hardenedRuntime": true,
-      "gatekeeperAssess": false
+      "gatekeeperAssess": false,
+      "entitlements": "build/entitlements.mac.plist",
+      "entitlementsInherit": "build/entitlements.mac.plist",
+      "mergeASARs": false,
+      "x64ArchFiles": "**/*.node",
+      "extendInfo": {
+        "NSLocalNetworkUsageDescription": "Vantage talks to vMix, ATEM switchers and the game on your local network to switch cameras and draw the HUD.",
+        "NSBonjourServices": [
+          "_blackmagic._tcp",
+          "_switcher_ctrl._udp"
+        ]
+      }
     },
     "asarUnpack": [
       "node_modules/@julusian/**"
@@ -82,7 +95,8 @@
         "owner": "TheTex141",
         "repo": "AB-Live-HUD"
       }
-    ]
+    ],
+    "afterPack": "build/afterPack.js"
   },
   "optionalDependencies": {
     "atem-connection": "^3.10.3"

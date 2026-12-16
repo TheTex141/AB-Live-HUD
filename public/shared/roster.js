@@ -187,7 +187,7 @@ window.Roster = (() => {
 
   return {
     init: (g, cfgFn, stFn, toastFn) => { game = g; getCfg = cfgFn; getSt = stFn; if (toastFn) toast = toastFn; },
-    html: () => `<div data-roster>${getCfg() ? body() : ''}</div>`,
+    html: () => `<div data-roster>${getCfg() ? body() : ''}</div><div class="card" data-asset-refresh></div>`,
     isDirty: () => dirty
   };
 })();
